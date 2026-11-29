@@ -53,7 +53,10 @@ Characterize each `M` against the **pre-push** remote HEAD with
 `scripts/characterize-diff-vs-prev-head.py <PRE_PUSH_HEAD>` (or `--commit=<sha>`) and state per
 file whether it is routine runtime churn or benign carry-over lag — see
 `references/run-note-diff-characterization.md`. Do NOT diff against the current remote: right
-after a push it equals local and everything reads `IDENTICAL`.
+after a push it equals local and everything reads `IDENTICAL`. Same trap for
+`characterize-diff-post-push.py <PREV_SHA>`: it must be handed the commit BEFORE the backup (the
+preflight HEAD); passing the just-pushed commit prints `MODIFIED 0 / ADDED 0 / DELETED 0`, which is
+a wrong base, not a clean diff (one wasted call on 2026-11-28 before the preflight SHA was used).
 
 **If the push already landed before you characterized** — e.g. the running order drifted and you
 only notice the need while drafting the note — do NOT point the characterize probe at `main`; it
@@ -72,6 +75,21 @@ cron scheduler can tick in between (`cron/jobs.json` counters / `updated_at` / `
 `memories/*.md` header date). Quoting the probe value cost a third correction push on 2026-11-15
 (probe said 6962, blob said 6963). `gh api repos/OWNER/REPO/contents/<path> --jq .content |
 base64 -d` after the push, then quote that; see `references/method-b-practice-notes.md`.
+
+**`cron/jobs.json` counter shape — do not try to read it as nested dicts (cost 4 fumbling calls on
+2026-11-28).** The per-job `completed` counters are NOT at `job['stats']['completed']` (there is no
+`stats` key — indexing it yields `KeyError`/`{}`) and NOT at `job['state']['completed']` (`state`
+is a plain string, so `.get()` raises `AttributeError: 'str' object has no attribute 'get'`). The
+reliable read is: decode the remote blob to a file, then `grep -n '"completed"' <file>` — the
+counters sit in one small sub-object per job and grep gives them in job order. Full command pair:
+
+```bash
+gh api repos/OWNER/REPO/contents/<profile>/cron/jobs.json --jq .content | base64 -d > /tmp/jobs_remote_<YYYYMMDD>.json
+grep -n '"completed"' /tmp/jobs_remote_<YYYYMMDD>.json
+```
+
+`updated_at`, `last_run_at`, `last_status` and `next_run_at` DO parse cleanly off the top level and
+are safe to read with json. Quote the `grep` values — they are the upload-time state.
 
 `config.yaml` is deliberately NOT in the diff: the remote blob already equalled the local
 one (<n> bytes; <n> chars — the usual CJK-comment discrepancy).

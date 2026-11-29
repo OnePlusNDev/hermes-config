@@ -233,6 +233,33 @@ Two calls, zero dump. Note the structural catch: the dump is only reachable *via
 which is the thing to avoid, so another occurrence note here cannot prevent occurrence nine —
 only the line-41 pointer in SKILL.md can (it now also names `execute_code`).
 
+**Ninth occurrence, 2026-11-28 — the pointer at line 41 CANNOT prevent it, and here is why.** The
+session-start reflex does not read line 41; it reads the blockquote at **line 10** ("Load THIS skill
+FIRST for the `demo-pm` `hermes-config` backup cron job — it is authoritative"), which is exactly
+the instruction that triggers `skill_view`. So the anti-`skill_view` warning and the thing that
+causes `skill_view` live 31 lines apart, and the causal one wins. Treat the dump as a *fixed cost*
+budgeted at one call and go straight to recovery; do not spend a second call re-reading the dump
+(`read_file` on it reports `total_lines: 0` — the payload is one JSON line).
+
+Cheapest in-cron recovery that worked FIRST TRY (2026-11-28; 2 calls, no heredoc, no
+`execute_code`) — unwrap with an inline `python3 -c` via `terminal`, then page the result:
+
+```bash
+python3 -c "
+import json
+d=json.load(open('/var/folders/.../hermes-results/call_00_....txt'))
+open('/tmp/skill_backup.md','w').write(d['content'])
+print('ok', len(d['content']))
+"
+# then: read_file('/tmp/skill_backup.md', offset=N, limit=250)
+```
+
+The inline `-c` form matters: a heredoc (`python3 - <<'EOF' …`) is blocked by
+`tirith:dotfile_overwrite` when its output path sits under `~/.hermes`, whereas `-c` writing to
+`/tmp` is not. `read_file` on `/tmp/skill_backup.md` then pages normally (99,996 chars /
+1,295 lines on this run), so heading greps (`search_files '^## |^### '`) work again — that is how
+the 2026-11-28 run mapped the skill's 50 sections in one call.
+
 **Seventh occurrence, 2026-11-26 — cheapest recovery is a one-call heredoc, not `python3 -c`.**
 The reflex fired again at session start (108 KB dump under `/var/folders/...`, and `read_file` on it
 returned `total_lines: 0, file_size: 110461` — the documented single-line envelope). Recovery that

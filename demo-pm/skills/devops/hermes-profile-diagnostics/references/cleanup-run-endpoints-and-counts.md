@@ -237,6 +237,8 @@ a `mid`/`low` budget is the only lever. Practical cost: each timed-out attempt b
 
 | 2026-11-27 | **290,837 / 8,790** (disambig **210,480 / 6,568**; gate fired — **36th consecutive** — on a new shape: **「## 结论（先说结论）」 table row 「30 天以上过期事实 | **没有**」 (negation after the keyword) + 「但存在 **6 类"易腐配置快照"**」 + 「## 一、过期事实（30 天以上）：无」 heading, while the actual trigger keyword sits in the trailing 「建议的整理动作」 list whose last item reads 「归档：当前无 无需归档项」** — i.e. a bare 「归档」 label fires even when that same line says there is nothing to archive; over-triggering is desired, just pay the disambig. That item also carried a **stray unclosed `<mark>` tag** (`<mark>无需</mark>` style artifact) in the answer — harmless markdown noise, never treat it as broken output; disambig returned 「无内容性过期事实」/归档条数 0 via a 9-category per-type check and re-stated 「创建时间早 ≠ 内容失效」 — **drift day 22**; primary newly framed the deepseek-chat-model record as **抽取遗漏** (lives only inside the source-document paragraph, never extracted as a standalone fact) instead of the older "missing-fact gap" wording — same action, 建议补录为独立事实; no crash, no 504, both passes first-try; consolidation op `5c091ce6…` `completed` at **+265 ms**, counter 116→117; daemon healthy on **poll 2** (~20 s, warm pg0) with poll 1 body **empty** — no stale-body trap this run, confirming the trap only bites when a temp filename is reused; flat files diff-silent → header-only bump; sessions `7878|3432|6378`) |
 
+| 2026-11-28 | **123,078 / 5,585** (disambig **249,125 / 5,843**; gate fired — **37th consecutive** — on the **判定表首行「30天以上过期事实 \| 无（前提见下方「时间基准」说明）」 + 「若实际『当前日期』显著晚于 2026-06-17 … 全部配置快照类事实都会整体跨过 30 天线」date-conditional + 独立一节「应归档 / 应标记为已解决的『状态快照』」4 类列表** shape — same family as the 11-01 perishability reclassification, now with a 「待归档的时效性快照」 count row (`4 类`) in the summary table; disambig returned 「无内容性过期事实」/归档条数 0 via a 7-category table (AppID / 端口 / LLM key+endpoint / profile-env 规则 / 飞书互通规则 / 处理规则 / 协作铁律) where every row reads 「保留（有效）」, and re-stated 「创建时间早 ≠ 内容过期」 — **drift day 23** (z.ai GLM kept as the daemon-side key, reasoning 「检索无旧 provider/迁移/换 key 命中，不存在被新配置顶掉的旧事实」); the primary this run tried to *adjudicate* `secret 10014` as 「06-17 daemon 全部启动 → 反推已闭环 → DROP 06-16 TODO」 while admitting it was 间接推断 — disambig **explicitly disagreed** (item exists only in source-document prose, never extracted, no repair record) → still 现场核实, never archive; primary also raised two reusable non-archive findings: (a) redundancy condensed to **6 repeat clusters** (「只发结果」≥5, Issue #9 10 碎片+1 汇总, 铁律 raw+observation 各一, OpenID/端口/`@all` 成对镜像), (b) **retrieval-layer saturation** — queries with different semantics (项目状态 / 团队规模 / 重复信息 / 待办) returned nearly the *same* 18-observation set, i.e. semantic filtering over the observation layer is effectively dead, which hurts recall more than raw duplicate count; no crash, no 504, both passes first-try; consolidation op `97d39472…` `completed` at **+49.8 ms**, counter 117→118; daemon healthy on **poll 1** (~10–12 s, warm pg0, no stale-body trap); flat files diff-silent → header-only bump; sessions `7928|3480|6428` — **exactly +50 again**, seventh consecutive run with that shape) |
+
 
 **The disambig answer can explicitly retract the primary.** 2026-11-18's second pass opened with
 「这 2 条中，没有任何一条满足内容失效条件」 and closed with 「上一轮审计的『需归档/删除 2 条』结论应整体撤回」.
@@ -440,6 +442,27 @@ kept z.ai GLM `45af10…` + `https://api.z.ai/api/paas/v4` as the daemon-side ke
 not wrong — the fix remains 「建议补一条显式覆盖事实」, never a deletion. Same run re-confirmed the stable
 non-age finding set verbatim (redundancy 30–40 %; three carrier ambiguities) and characterised `secret 10014`
 / `Scheduler 缺 im:chat:readonly` as 「状态型事实，处理方式是实测验证而非按时间归档」.
+
+### Retrieval-layer saturation (new 2026-11-28) — redundancy has two different causes
+
+The reflect primary on 2026-11-28 separated two things that earlier runs conflated:
+
+1. **Storage duplication** — same content written twice (raw fact + derived observation mirror; 「只发结果」×5;
+   Issue #9 split into 10 fragments *plus* a 7-point summary). Diagnosis: count clusters, recommend merge.
+2. **Retrieval saturation** — queries with completely different semantics (项目状态 / 团队规模 / 重复信息 /
+   待办) returned nearly the identical **18-observation** set. When the observation layer is this small
+   relative to the number of observations, semantic filtering stops discriminating and every reflect answer
+   sees the whole set — this degrades answer quality more than the duplicate count does.
+
+Practical consequence for the ARCHIVE row: when the primary reports "语义过滤基本失效 / observation 全量返回",
+log it as a **retrieval-health finding**, distinct from "redundancy ≈N %". The action is still merge-only,
+never delete, and it explains why the primary keeps re-reporting the same fact set run after run.
+
+Also note (2026-11-28): the primary may **adjudicate** an item by timestamp logic (06-17 「4 daemon 全部启动」
+→ 反推 secret 10014 已闭环 → DROP the 06-16 TODO) while admitting it is 间接推断 — the disambig pass has
+consistently rejected that inference (different credentials: `HINDSIGHT_API_LLM_API_KEY` vs 飞书 app secret;
+and the item was never extracted as a standalone fact). Treat any primary "可裁决 / 已闭环" verdict on
+`secret 10014` as needing the disambig pass, same as an expiry claim.
 
 ### "Advanced organization" scope check — mental models / directives
 When the task says "use Hindsight's optimization capability for advanced tidying", consolidation + the
