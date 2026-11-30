@@ -135,6 +135,16 @@ Rules:
 - The bump is a **same-length swap** (two digits), so the at-cap file stays at exactly
   `100901` bytes — verified 2026-11-18 (`wc -c` before and after identical). This is the one edit
   that is always safe on SKILL.md; anything that changes line count or length is not.
+- **The partial-view `_warning` on a successful bump is benign — do not re-read 100 KB because of
+  it.** On 2026-11-29 the `patch` call returned `success: true` plus a real diff AND
+  `_warning: … was last read with offset/limit pagination (partial view). Re-read the whole file
+  before overwriting it.` That warning is about `write_file`-style whole-file overwrite risk; a
+  `mode='replace'` swap of a unique anchor is unaffected (size stayed 100,877 B, and the closing
+  preflight still read `0/0/0`). Keep the anchor unique and move on.
+- `grep -n "latest:"` returns **non-dated** hits too (the at-cap banner's "a `latest:` bump only
+  after re-slimming", plus a historical `latest: 2026-09-09` inside a pitfall note), so always
+  include the two-digit date *and* the following clause in the anchor — the date alone is what
+  makes it match exactly one line.
 - Promote the follow-up with `scripts/append-run-note-docs.py` (idempotent bullet + table-row
   writer that prints the `== 1` verification counts) instead of hand-writing an append script each
   run — see its header for usage.

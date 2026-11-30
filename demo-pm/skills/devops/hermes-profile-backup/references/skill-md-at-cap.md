@@ -260,6 +260,24 @@ The inline `-c` form matters: a heredoc (`python3 - <<'EOF' …`) is blocked by
 1,295 lines on this run), so heading greps (`search_files '^## |^### '`) work again — that is how
 the 2026-11-28 run mapped the skill's 50 sections in one call.
 
+**Tenth occurrence, 2026-11-29 — skip the unwrap entirely; the on-disk file is greppable too.**
+The reflex fired again (dump = 110,587 chars, `read_file` on it → `total_lines: 0`, then
+`execute_code` refused). What worked, 2 calls, no `/tmp` artifact, no heredoc and no `python3 -c`:
+
+```
+search_files(pattern='^## |^### |preflight-backup-scan|post-push-verify',
+             path='~/.hermes/profiles/<profile>/skills/devops/hermes-profile-backup/SKILL.md',
+             output_mode='content', limit=80)      # -> 63 section/pointer hits with line numbers
+read_file(<same path>, offset=N, limit=500)        # -> page the sections that matter
+```
+
+i.e. `search_files` in **content** mode takes a regex + a single file path, so it maps headings and
+script pointers straight off the on-disk SKILL.md — the `python3 -c` unwrap above exists only to
+give a *pageable* copy, and it is unnecessary when you only need to locate sections. The file path
+is stable; do not re-derive it with a recursive glob (see the timeout trap above). Also: on this
+run `read_file` of the first 500 lines covered §Pre-Backup Security Check through §Files to
+Exclude — enough for the whole daily procedure without a second page.
+
 **Seventh occurrence, 2026-11-26 — cheapest recovery is a one-call heredoc, not `python3 -c`.**
 The reflex fired again at session start (108 KB dump under `/var/folders/...`, and `read_file` on it
 returned `total_lines: 0, file_size: 110461` — the documented single-line envelope). Recovery that

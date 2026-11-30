@@ -239,6 +239,20 @@ a `mid`/`low` budget is the only lever. Practical cost: each timed-out attempt b
 
 | 2026-11-28 | **123,078 / 5,585** (disambig **249,125 / 5,843**; gate fired — **37th consecutive** — on the **判定表首行「30天以上过期事实 \| 无（前提见下方「时间基准」说明）」 + 「若实际『当前日期』显著晚于 2026-06-17 … 全部配置快照类事实都会整体跨过 30 天线」date-conditional + 独立一节「应归档 / 应标记为已解决的『状态快照』」4 类列表** shape — same family as the 11-01 perishability reclassification, now with a 「待归档的时效性快照」 count row (`4 类`) in the summary table; disambig returned 「无内容性过期事实」/归档条数 0 via a 7-category table (AppID / 端口 / LLM key+endpoint / profile-env 规则 / 飞书互通规则 / 处理规则 / 协作铁律) where every row reads 「保留（有效）」, and re-stated 「创建时间早 ≠ 内容过期」 — **drift day 23** (z.ai GLM kept as the daemon-side key, reasoning 「检索无旧 provider/迁移/换 key 命中，不存在被新配置顶掉的旧事实」); the primary this run tried to *adjudicate* `secret 10014` as 「06-17 daemon 全部启动 → 反推已闭环 → DROP 06-16 TODO」 while admitting it was 间接推断 — disambig **explicitly disagreed** (item exists only in source-document prose, never extracted, no repair record) → still 现场核实, never archive; primary also raised two reusable non-archive findings: (a) redundancy condensed to **6 repeat clusters** (「只发结果」≥5, Issue #9 10 碎片+1 汇总, 铁律 raw+observation 各一, OpenID/端口/`@all` 成对镜像), (b) **retrieval-layer saturation** — queries with different semantics (项目状态 / 团队规模 / 重复信息 / 待办) returned nearly the *same* 18-observation set, i.e. semantic filtering over the observation layer is effectively dead, which hurts recall more than raw duplicate count; no crash, no 504, both passes first-try; consolidation op `97d39472…` `completed` at **+49.8 ms**, counter 117→118; daemon healthy on **poll 1** (~10–12 s, warm pg0, no stale-body trap); flat files diff-silent → header-only bump; sessions `7928|3480|6428` — **exactly +50 again**, seventh consecutive run with that shape) |
 
+| 2026-11-29 | **98,566 / 6,660** (disambig **312,486 / 8,306**; gate fired — **38th consecutive** — on a shape unlike every prior one: **the first fully AFFIRMATIVE verdict table** 「过期事实（>30 天）| **有，且是最大隐患**」, i.e. no negation to mis-window at all — the primary genuinely claimed expiry for the whole 06-17 ops snapshot, backed by 「若今天已晚于 2026-07-17，则这批运维事实全部属于『30 天以上未复核』，必须归档或重测」 + 「应优先复核并标注闭环状态」; disambig returned 「无内容性过期事实」 via an 11-row per-category table (5 AppIDs / ports / LLM key+endpoint / chat_id / Feishu env / profile-env rules / 处理规则 / Issue #9 七条 / 铁律 / 沟通规范 / Bot 互通) and re-cast `secret 10014`, Scheduler `99991672` and the 06-14 deepseek switch as 快照 / 条件式 / 变更日志 — **drift day 24**; no crash, no 504, both passes first-try; consolidation op `3e4479f3…` `completed` at **+289.6 ms**, counter 118→119; daemon healthy on **poll 3** (~20–30 s, warm pg0, poll1/2 `000` with an empty body — no stale-body trap); flat files diff-silent → header-only bump; sessions `7978|3532|6478` → deltas **+50 / +52 / +50**, the first departure from the exact-+50 shape in eight runs (log, do not infer) |
+
+New non-archive findings on 2026-11-29 worth reusing: (a) the primary framed the Issue-rule tension as
+「搜 open issue」 vs 「不看 status tag（含 Done 都处理）」 — both 2026-06-14, unresolvable by timestamp → 歧义,
+log only; (b) a **口径缺口** class: AppIDs cover 5 environments but daemons/ports only 4 (no `default`
+daemon fact), and the OpenID map covers 3 roles (Boss/PM/Tester) while `dev-01`/`rev-01` are missing →
+cross-agent scheduling falls back to `@all` by necessity, not by choice; (c) redundancy again ~half the
+bank as observation↔world twins, 「只发结果」×4, Issue #9 as 7 fragments + 1 merged observation.
+
+**A fully affirmative first pass is now a confirmed shape** — do not assume the primary will always hedge
+with a negation or a date-conditional. When the verdict cell itself reads 「有 / 是」, the wording gate is
+correct by construction and the disambiguation pass is mandatory; it has overruled the primary on this
+bank 38 times running.
+
 
 **The disambig answer can explicitly retract the primary.** 2026-11-18's second pass opened with
 「这 2 条中，没有任何一条满足内容失效条件」 and closed with 「上一轮审计的『需归档/删除 2 条』结论应整体撤回」.
