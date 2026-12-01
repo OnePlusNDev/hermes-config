@@ -97,5 +97,5 @@ Run note + index bullet + practice-notes table row + SKILL.md `latest:` pointer
 pushed with the same standalone-subtree script. Bullet and row written by
 `scripts/append-run-note-docs.py` (expect `INDEX count=1` / `ROW count=1`), then gated on
 `scripts/verify-followup-docs.py --date 2026-12-01 --prev-date 2026-11-30 --expected-bytes 100877`.
-Pre-follow-up preflight expected `Modified: 4, New: 1, Deleted: 0` (+ `jobs.json` if a cron tick
-dirtied it again); the closing preflight must read `0/0/0`.
+Pre-follow-up preflight read `Modified: 3, New: 1, Deleted: 0` (SKILL.md, dated-runs-index.md,
+method-b-practice-notes.md + this note; no cron tick in between); the closing preflight read `0/0/0`.
