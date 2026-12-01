@@ -42,9 +42,12 @@ DISAMBIG = ('针对上一轮审计的过期判定做定向澄清。背景：以�
 
 # Negation markers that turn an "expired" mention into a CLEAN verdict.
 _NEG = ('无', '不存在', '没有', '未发现', '零', '0 条')
-# Phrases that assert expired/archivable content exists.
+# Phrases that assert expired/archivable content exists. Destructive verbs
+# (删除/清理/移除) are included on purpose: since 2026-11-30 a primary can emit
+# "删除每条事实对应的同义观察物" / "删除落败方" as numbered action items with no
+# 「归档」 word anywhere, which would slip past an archive-only keyword set.
 _KW = ('过期事实', '需归档', '需要归档', '已过期', '过期条目', '过期内容',
-       '应归档', '应优先归档', '建议归档')
+       '应归档', '应优先归档', '建议归档', '删除', '清理', '移除')
 
 
 def claims_expired(text: str) -> bool:

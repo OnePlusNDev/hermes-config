@@ -301,6 +301,24 @@ grep -c '<YYYYMMDD>.md' references/dated-runs-index.md   # 1 = appended once, no
 grep -c 'latest: <today>' ../SKILL.md                    # 1 = pointer moved, no stale duplicate
 ```
 
+**One-shot verification (preferred over the greps above):**
+
+```bash
+python3 scripts/verify-followup-docs.py --date <YYYY-MM-DD> \
+    --prev-date <YYYY-MM-DD> --expected-bytes <N>
+```
+
+It runs all four item checks plus the two structural gates a bare `grep -c`
+cannot see: (a) the practice-notes row must be the line IMMEDIATELY after
+another table row (previous line ends in ` |`) -- this is what catches the
+2026-10-20 "row landed after the blank line, outside the table" corruption,
+where presence-counting still returns 1; (b) `latest: <prev-date>` must be
+GONE (count 0), not merely that today's is present -- the 2026-09-11 stale
+duplicate kept both pointers and a skim reads the new one. `--expected-bytes`
+guards the same-length swap at the SKILL.md cap. Exit 0 = shippable, so gate
+the follow-up push on it. (Pointer lives here, not in SKILL.md, because
+SKILL.md sits at its 100 K char cap -- see `references/skill-md-at-cap.md`.)
+
 ## Why `patch` and not a shell append
 
 A heredoc/redirect targeting a path under `~/.hermes` trips
