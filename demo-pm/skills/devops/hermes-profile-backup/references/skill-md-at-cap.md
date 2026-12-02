@@ -278,6 +278,21 @@ is stable; do not re-derive it with a recursive glob (see the timeout trap above
 run `read_file` of the first 500 lines covered §Pre-Backup Security Check through §Files to
 Exclude — enough for the whole daily procedure without a second page.
 
+**Eleventh occurrence, 2026-12-01 — `jq -r '.content'` is the cheapest unwrap yet (ONE call).**
+Reflex fired again off the line-10 blockquote (dump 109,839 chars). `read_file` on the dump is
+useless and `execute_code` is refused in cron (both as documented). What worked in a single
+`terminal` call, with no quoting hazards, no heredoc and no `tirith` hit:
+
+```bash
+jq -r '.content' /var/folders/.../hermes-results/call_00_*.txt > /tmp/skill_backup.md
+grep -n '^## ' /tmp/skill_backup.md        # 1,296 lines, real newlines restored
+```
+
+Prefer this over the `python3 -c` and heredoc variants above when `jq` is present. And prefer
+avoiding it entirely: the actual saving grace this run was that the *task-mandated*
+`grep` of `config.yaml` (for `sk-` / non-empty `api_key`) needs no skill text at all, so the
+whole backup can start there and only page SKILL.md if something is unclear.
+
 **Seventh occurrence, 2026-11-26 — cheapest recovery is a one-call heredoc, not `python3 -c`.**
 The reflex fired again at session start (108 KB dump under `/var/folders/...`, and `read_file` on it
 returned `total_lines: 0, file_size: 110461` — the documented single-line envelope). Recovery that

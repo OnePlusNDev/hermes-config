@@ -185,6 +185,16 @@ not re-dirty between the two commits (it did not on 10-27), so **do not read its
 as a failed follow-up** — the gate is the closing preflight reading
 `Modified: 0, New: 0, Deleted: 0`, not the file list.
 
+**⚠️ Never write a PREDICTED number into the note — measure, then quote** (verified 2026-12-01).
+That run's note shipped the closing line `Pre-follow-up preflight expected Modified: 4, New: 1`
+while the actual pre-follow-up preflight read **`3 M / 1 A / 0 D`** (the documented shape, no
+`jobs.json` tick that hour) — a false statement in an already-pushed note, fixed with a 1-file
+correction commit (`9ef5a173`). The prediction came from drafting the note *before* running the
+pre-follow-up preflight. Order matters: write all four follow-up items → run
+`preflight-backup-scan.py` → paste its measured `Modified/New/Deleted` → push. Same rule for the
+`## Result` diff shape and the blob/subtree SHAs: quote what the log printed, never what you
+expect it to print.
+
 **Run the preflight ONCE MORE between drafting the follow-up and pushing it**
 (verified 2026-11-10). With all four items written to disk but not yet pushed, the
 preflight must read exactly `Modified: 3, New: 1, Deleted: 0` with a `CLEAN` token

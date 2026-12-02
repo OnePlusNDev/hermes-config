@@ -241,6 +241,8 @@ a `mid`/`low` budget is the only lever. Practical cost: each timed-out attempt b
 
 | 2026-11-29 | **98,566 / 6,660** (disambig **312,486 / 8,306**; gate fired — **38th consecutive** — on a shape unlike every prior one: **the first fully AFFIRMATIVE verdict table** 「过期事实（>30 天）| **有，且是最大隐患**」, i.e. no negation to mis-window at all — the primary genuinely claimed expiry for the whole 06-17 ops snapshot, backed by 「若今天已晚于 2026-07-17，则这批运维事实全部属于『30 天以上未复核』，必须归档或重测」 + 「应优先复核并标注闭环状态」; disambig returned 「无内容性过期事实」 via an 11-row per-category table (5 AppIDs / ports / LLM key+endpoint / chat_id / Feishu env / profile-env rules / 处理规则 / Issue #9 七条 / 铁律 / 沟通规范 / Bot 互通) and re-cast `secret 10014`, Scheduler `99991672` and the 06-14 deepseek switch as 快照 / 条件式 / 变更日志 — **drift day 24**; no crash, no 504, both passes first-try; consolidation op `3e4479f3…` `completed` at **+289.6 ms**, counter 118→119; daemon healthy on **poll 3** (~20–30 s, warm pg0, poll1/2 `000` with an empty body — no stale-body trap); flat files diff-silent → header-only bump; sessions `7978|3532|6478` → deltas **+50 / +52 / +50**, the first departure from the exact-+50 shape in eight runs (log, do not infer) |
 
+| 2026-12-01 | **170,470 / 5,590** (disambig **380,919 / 8,483**; gate fired — **40th consecutive** — on the **「## 记忆健康度评估结论」 opening + 「## 一、过期事实（30 天以上）：无」 heading (negation after the keyword) + 「此结论以 2026-06-17 为参照点，若实际当前日期远晚于此，则需整体重算时效」 date-conditional + a trailing 「处置优先级建议」 table** shape; disambig returned 「无内容性过期事实」 via a 7-row category table where every row reads 「有效，保留」, and sharpened `secret 10014` into 「状态未知（既非已修复亦非内容失效）→ 实测核验，非归档」 while re-stating 「06-17 四 daemon 启动只证明 LLM API key 有效，与飞书 app secret 是不同对象」 — **drift day 26**; the primary this run stated the verdict cleanly (「归档动作：当前无需归档任何超期事实；需要的是『合并重复 + 补齐状态』」) and listed 3 duplicate clusters (Issue #9 = 7 atoms + 1 merged observation double-stored; 「只发结果」×4; `@all` vs `im:chat:readonly` overlap across chunk 5/6) plus 2 tensions (deliver channel vs group chat_id = decidable non-conflict; deepseek chat model vs z.ai GLM daemon key = undecidable, scope differs) — merge/补录 only, nothing executed; no crash, no 504, both passes first-try; consolidation op `ae63033e…` `completed` at **+1,338 ms — slowest recorded yet** (prior band +22 ms … +522 ms), `deduplicated=false`, 48/1228 unchanged, counter 120→121; **daemon start took ~9 min and the launcher itself gave up at 180 s** (see startup calibration below); flat files diff-silent → header-only bump to 2026-12-01; sessions `8078|3632|6578` — exactly +50 on all three, back to the modal shape) |
+
 | 2026-11-30 | **163,469 / 6,021** (disambig **157,638 / 5,306**; gate fired — **39th consecutive** — on the **plain verdict-table row 「30 天以上过期事实 \| **无**」 (negation after the keyword) + 前提说明 「若实际查询日已远晚于 2026-06-17，则全库所有事实都会同时失效」 date-conditional + a 建议动作 list carrying destructive verbs (「**删除**每条事实对应的同义观察物」「人工裁定 GLM vs deepseek 并**删除落败方**」)** shape — the new tell is that a *delete* recommendation now arrives as a numbered action item rather than an 「归档」 phrase; disambig returned 「无内容性过期事实」 via a 7-row category table (凭据/端点 / 端口 / AppID+群+映射 / 环境与进程模型 / 处理规则 / 协作铁律 / 互通网关) where every row reads 「有效，保留」, and re-cast `secret 10014` as 「时点状态快照 → 核验而非归档」 — **drift day 25**; the primary this run escalated the LLM tension to 「2 项真矛盾」 (06-14 deepseek chat model vs 06-17 z.ai GLM daemon key), contradicting disambig's standing 「不同作用域，可并存」 — disambig governs, log only; primary also quantified redundancy structurally for the first time as 「2 份源文档 → ~30 条原始事实 → 18 条观察物，观察物基本逐句改写、无新增信息」 (「只发结果」=3 raw +1 observation, Issue #9 = 7 fragments +1 summary) and flagged tester-01 first-person rules as 「疑似跨 profile 串入」; no crash, no 504, both passes first-try; consolidation op `f136e119…` `completed` at **+250.1 ms**, counter 119→120; daemon healthy on **poll 1** (~10 s, warm pg0 — fastest observed); flat files diff-silent → header-only bump; sessions `8028|3582|6528` — exactly +50 on all three, back to the modal shape) |
 
 New non-archive findings on 2026-11-29 worth reusing: (a) the primary framed the Issue-rule tension as
@@ -602,6 +604,17 @@ sleep before the first health check; poll immediately at 10 s and accept success
 reached `completed` in **+30 ms** and the counter 94→95; both reflects (primary + disambiguation) succeeded
 without a crash on the same daemon session.
 
+Startup calibration (2026-12-01) — **the launcher's own 180 s watchdog is a false negative.** `./scripts/start_hindsight_daemon.sh`
+printed 「Waiting for daemon... (180s elapsed)」 → 「✗ Daemon Failed (Timeout)」 → 「Failed to start daemon」 and the
+`terminal(background=true)` session exited, **yet the spawned `hindsight-api --daemon --idle-timeout 300 --port 9178`
+kept running and became healthy at ~9 min** (launch 21:02:33 → first worker log line 21:11:14 → poll 14 `200`; polls
+1–13 all `000`). During that window `~/.hindsight/profiles/demo-pm.log` was still frozen on the *previous* day's
+「Received signal 15, shutting down...」 lines (it is opened as fd 1/2 but not flushed during startup) — so **neither
+the launcher's verdict nor the log tail is trustworthy for liveness**. Authorities: `ps -o pid,etime,time,%cpu -p <pid>`
+(was `R`, ~1.4 % CPU, elapsed growing) and `sample <pid> 1` (showed a deep `PyImport_ImportModuleLevelObject` chain,
+i.e. still importing, not deadlocked). **Do not kill/relaunch on the 180 s timeout** — relaunching mid-start wastes the
+whole 9 min. Budget ~10 min for the first health poll on this host and poll every 15–20 s throughout.
+
 Startup calibration (2026-11-18): :9178 offline with only the global :8888 `python3.1` listener → launcher
 (`terminal(background=true)`, no wrapper) → poll1 `000` with `/tmp/h9178_p1.json` still holding the previous
 run's healthy body (**stale-body trap, 9th consecutive**), poll2 `200 {"status":"healthy","database":"connected"}`
@@ -627,6 +640,23 @@ hindsight -p demo-pm bank consolidate demo-pm-memory --wait --poll-interval 5
 ```
 
 Still read `GET /v1/default/banks/<bank>/operations/<id>` for `created_at` → `completed_at` before writing the row.
+
+**Preferred when you want `deduplicated` too (verified 2026-12-01): use the helper's three calls.** The CLI
+prints the op id and the wait duration but **never** the `deduplicated` flag; the helper returns it plus the
+full op record, so one script covers the whole step and the ARCHIVE row gets a real value instead of
+"CLI 不打印".
+
+```bash
+PY=~/.hermes/hermes-agent/venv/bin/python
+S=~/.hermes/profiles/<p>/skills/devops/hermes-profile-diagnostics/scripts/mem_cleanup_client.py
+$PY $S consolidate --url http://127.0.0.1:9178 --bank demo-pm-memory   # → {"operation_id": …, "deduplicated": false}
+$PY $S op <op_id> --url http://127.0.0.1:9178 --bank demo-pm-memory    # → status / created_at / completed_at
+$PY $S stats --url http://127.0.0.1:9178 --bank demo-pm-memory         # → operations_by_status.completed (post-reflect re-read)
+```
+
+Remember the positional `<op_id>` goes **before** `--url/--bank`. Consolidation duration on this bank now spans
+**+22 ms … +1,338 ms** (2026-12-01 was the slowest), so a multi-second wait is still a no-op success — judge by
+`status=completed` + `total_nodes`/`total_links` staying 48/1,228, never by the elapsed time.
 
 ### Two-pass reflect by hand, cron-safe (used 2026-11-18)
 
