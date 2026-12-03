@@ -23,7 +23,7 @@ Before uploading any config, scan `config.yaml` for plaintext API keys in all kn
 
 ```bash
 # OpenAI-style keys (sk-...)
-grep -nE 'sk-[A-Za-z0-9]{20,}' ~/.hermes/profiles/<profile>/config.yaml
+grep -nE 'sk-[A-Za-z0-9_-]{16,}' ~/.hermes/profiles/<p>/config.yaml
 # Non-empty api_key values that aren't env refs
 grep -nE "api_key: '[^'].{4,}" ~/.hermes/profiles/<profile>/config.yaml
 ```

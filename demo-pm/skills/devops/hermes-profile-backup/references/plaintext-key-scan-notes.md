@@ -15,6 +15,21 @@ grep -nE 'key_env' config.yaml                                                  
 grep -niE '(token|secret|password) *:' config.yaml || echo NONE                    # other secret fields
 ```
 
+## Why the pattern carries `_` and `-` and starts at `{16,}` (verified 2026-12-02)
+
+`sk-[A-Za-z0-9]{20,}` — the form still quoted in SKILL.md's inline snippet and in the
+run-note template's placeholder — **cannot match the modern key formats**:
+`sk-proj-…`, `sk-svcacct-…`, `sk-ant-api03-…` all break the character class at the first
+hyphen, so only the tail *after* the last hyphen would have to supply 20+ alphanumerics.
+A real `sk-proj-…` key sitting in `config.yaml` would therefore scan **CLEAN** under the
+narrow form — a silent miss on the one check this job is mandated to perform.
+
+Always scan with the command-set form above, `sk-[A-Za-z0-9_-]{16,}`: the `_`/`-` closes
+the format gap and the lower `{16,}` bound still avoids matching a bare `sk-` in prose.
+Cost of the wider class is nil — 2026-12-02 ran it against the live config and got
+**0** matches with the usual 15 empty `api_key` lines. If a future edit "simplifies" the
+pattern back to `[A-Za-z0-9]{20,}`, that is a regression, not a cleanup.
+
 ## Steady state for demo-pm (verified 2026-09-19)
 - `sk-` matches: **0**
 - `api_key:` lines: **15**, ALL `''` (empty) → only a NON-EMPTY match is a finding

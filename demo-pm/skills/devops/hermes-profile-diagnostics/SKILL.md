@@ -181,6 +181,13 @@ for _ in range(15):
    do not prune.
 7. Append a single ARCHIVE.md row (`write_file` to `/tmp` then `cat >>`, never chain `rm`).
 
+**A cleanup run is never `[SILENT]`.** Even when both passes conclude 「无内容性过期事实」 (the normal
+outcome on this bank), the run still *produces* deliverables: the flat-file header date bump, the
+ARCHIVE.md row, the consolidation op record and the session-retention counts. Suppressing delivery
+would silently drop that record. Report the run every time; reserve `[SILENT]` for jobs whose only
+possible output is "no new work" (e.g. issue polling). Verified 2026-12-02 (41st consecutive
+「无过期事实」 verdict, still a full report).
+
 Full endpoint schemas, wording-gate shape catalogue and failure modes live in the two reference files
 below. For routine memory cleanup (archiving old memories, triggering consolidation, recovering failed operations), see the detailed API workflow in:
 

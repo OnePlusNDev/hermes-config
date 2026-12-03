@@ -35,7 +35,7 @@ Diff: **<n> M, <n> A, <n> D**.
 ## Pre-flight
 - `gh api user` → `<login>` (repo owner) — <no switch needed | switched from X>
 - Repo root confirms target: `.gitignore`, `demo-dev`, `demo-pm`, `demo-tester`, `tester-01`
-- config.yaml plaintext scan (task-mandated): `sk-[A-Za-z0-9]{20,}` → **<n>** matches;
+- config.yaml plaintext scan (task-mandated): `sk-[A-Za-z0-9_-]{16,}` → **<n>** matches;
   `api_key: '<non-empty>'` → **<n>** matches; all **<n>** `api_key:` lines are `''`; the
   only `key_env` occurrence is a comment (line <n>)
   → **no plaintext key found, no `key_env` replacement needed**
@@ -116,6 +116,23 @@ flakiness or an aborted attempt — nothing failed. If you reach the script with
 preflight, never quote the old baseline silently: state BOTH SHAs and that the 6-file `M` set was
 identical at each (verified 2026-10-29: preflight `7e20cda6357c` → Step 2 `cc044d95c496`, same
 6 M / 0 A / 0 D).
+
+**The second preflight is optional — skipping it is the cheaper default, not a risk**
+(verified 2026-12-02). The paragraph above reads as though a mid-prep sibling forces a re-scan. It
+does not: the backup script re-reads the remote HEAD itself at `=== Step 2: remote state ===` and
+builds its diff against *that* HEAD at Step 3, so an advance in the gap between preflight and Step 2
+cannot cause the 422 — only a *second* advance between Step 2 and Step 7 can. On 12-02 the preflight
+read `9ef5a1731f4c`, Step 2 read `1f823162e5f5` (sibling), Step 3 printed the identical
+11 M / 0 A / 0 D, and the ref PATCH landed first-try with no re-run. So: reaching Step 2 with a
+different SHA is **informational, not a reason to abort or re-scan** — quote both SHAs, quote
+Step 3's set (it is the one the commit was actually built from), and note the preflight set matched.
+Run the second preflight only when you need the numbers *before* invoking the script (e.g. to decide
+whether to patch an exclude gap); otherwise one preflight per run suffices.
+
+Same rule for the characterize base: with two candidate SHAs, `characterize-diff-vs-prev-head.py
+<preflight-SHA>` is still the right base for the per-file breakdown (both trees carried the same
+`demo-pm/` set on 12-02), but the note must say which SHA the characterize used *and* which SHA the
+commit was built on, so the next reader can tell a sibling advance from a lost commit.
 - <no network flakiness | N aborted attempts + what fixed it>
   **Do NOT write "no network flakiness" until the FOLLOW-UP commit has also landed green**
   (verified 2026-10-24). The claim covers the whole run, and the follow-up is a *second* full
