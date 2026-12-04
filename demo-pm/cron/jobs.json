@@ -20,15 +20,15 @@
       "schedule_display": "0,30 * * * *",
       "repeat": {
         "times": null,
-        "completed": 7827
+        "completed": 7875
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-22T15:51:41.279443+08:00",
-      "next_run_at": "2026-12-03T20:30:00+08:00",
-      "last_run_at": "2026-12-03T20:00:48.395550+08:00",
+      "next_run_at": "2026-12-04T20:30:00+08:00",
+      "last_run_at": "2026-12-04T20:01:26.001421+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -58,15 +58,15 @@
       "schedule_display": "0 20 * * *",
       "repeat": {
         "times": null,
-        "completed": 164
+        "completed": 165
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-22T15:51:41.468781+08:00",
-      "next_run_at": "2026-12-04T20:00:00+08:00",
-      "last_run_at": "2026-12-02T20:05:46.544863+08:00",
+      "next_run_at": "2026-12-05T20:00:00+08:00",
+      "last_run_at": "2026-12-03T20:09:26.449283+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -96,15 +96,15 @@
       "schedule_display": "0 21 * * *",
       "repeat": {
         "times": null,
-        "completed": 164
+        "completed": 165
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-06-22T15:51:41.660220+08:00",
-      "next_run_at": "2026-12-03T21:00:00+08:00",
-      "last_run_at": "2026-12-02T21:03:46.774999+08:00",
+      "next_run_at": "2026-12-04T21:00:00+08:00",
+      "last_run_at": "2026-12-03T21:05:47.207332+08:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -115,5 +115,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-12-03T20:00:48.396279+08:00"
+  "updated_at": "2026-12-04T20:01:26.001984+08:00"
 }

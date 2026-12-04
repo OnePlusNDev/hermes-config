@@ -76,6 +76,16 @@ cron scheduler can tick in between (`cron/jobs.json` counters / `updated_at` / `
 (probe said 6962, blob said 6963). `gh api repos/OWNER/REPO/contents/<path> --jq .content |
 base64 -d` after the push, then quote that; see `references/method-b-practice-notes.md`.
 
+**⚠️ Per-file `+A/-D` counts must be COMPUTED from the characterize log, never eyeballed** (verified
+2026-12-03). The characterize output interleaves `--- prev` / `+++ local` with hunk headers, and one
+wrapped bullet line looks like dozens of additions: reading it by eye produced `+158` for a file whose
+measured count was `+4`, and `+17/-1` for one that was `+18/-1` — two false numbers in a note that was
+already drafted. Run `scripts/count-diff-lines-per-file.py /tmp/chardiff_<date>.log` (per-file
+`path: +A/-D` + a TOTAL line) and paste its output. Same discipline for occurrence ordinals like
+"12th occurrence": grep the target reference file for the marker (`grep -c`) before writing an ordinal,
+and if it is not cheaply countable, describe the change instead of numbering it. Both of these are the
+2026-12-01 rule ("never write a PREDICTED number") applied to numbers that *feel* measured.
+
 **`cron/jobs.json` counter shape — do not try to read it as nested dicts (cost 4 fumbling calls on
 2026-11-28).** The per-job `completed` counters are NOT at `job['stats']['completed']` (there is no
 `stats` key — indexing it yields `KeyError`/`{}`) and NOT at `job['state']['completed']` (`state`

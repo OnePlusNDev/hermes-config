@@ -118,8 +118,30 @@ hindsight -p <name> memory recall <bank_id> <query>
 hindsight -p <name> memory reflect <bank_id> <prompt>
 ```
 
+## Crash: daemon dies mid-reflect on macOS (MPS / Metal SIGTRAP)
+
+**Symptom (verified 2026-12-03):** daemon starts healthy, consolidation works, but the first `memory reflect` dies ~2 s in with CLI `Internal server error (500)` / `Service temporarily unavailable`. Port :9178 disappears; log ends at `Using LinkExpansion graph retriever` followed by a `multiprocessing.resource_tracker` shutdown warning. No Python traceback in `demo-pm.log`.
+
+**Diagnose** — check for a crash report instead of the log:
+
+```bash
+ls -t ~/Library/Logs/DiagnosticReports | head -5          # python3.11-YYYY-MM-DD-HHMMSS.ips
+# Parse it: exception EXC_BREAKPOINT / SIGTRAP, faulting thread "metal gpu stream",
+# frames MPSGraphExecutable … mlir::mps::… → PyTorch MPS graph compilation crash.
+```
+
+**Fix** — force the local embeddings + reranker onto CPU in `~/.hindsight/profiles/<profile>.env`, then restart:
+
+```bash
+HINDSIGHT_API_EMBEDDINGS_LOCAL_FORCE_CPU=1
+HINDSIGHT_API_RERANKER_LOCAL_FORCE_CPU=1
+```
+
+Verify in the log after restart: `Embeddings: forcing CPU mode` and `Reranker: forcing CPU mode (HINDSIGHT_API_RERANKER_LOCAL_FORCE_CPU=1)`. Reflect then completes without crashing (slightly slower, negligible for a 50-fact bank).
+
 ## Pitfalls
-- Daemon startup can take 30-60s depending on model loading; use `terminal(background=true)` + poll
+
+- **Daemon startup can take 30-60s depending on model loading**; use `terminal(background=true)` + poll
 - After the daemon starts with `HF_HUB_OFFLINE=1`, it runs normally until stopped or idle-timeout
 - The `hindsight-embed daemon stop` command may report "not running" even when the daemon is active — check with `ps aux | grep hindsight-api` for confidence
 - **Two-stage startup failure**: The daemon may fail in TWO successive stages — first tiktoken BPE SSL download (fails before HF check), then HuggingFace model timeout (fails during model init). The `HF_HUB_OFFLINE=1` fix only addresses stage 2. For stage 1, use the hermes-agent venv's hindsight-embed binary (it has cl100k_base cached) rather than the uv-managed one.
