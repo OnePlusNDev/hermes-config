@@ -484,6 +484,30 @@ consistently rejected that inference (different credentials: `HINDSIGHT_API_LLM_
 and the item was never extracted as a standalone fact). Treat any primary "可裁决 / 已闭环" verdict on
 `secret 10014` as needing the disambig pass, same as an expiry claim.
 
+### Native soft archive: `PATCH /memories/<id>` (first used 2026-12-04)
+
+Hindsight 0.8.2 can archive a single fact without deleting it:
+
+```bash
+PATCH /v1/default/banks/<bank>/memories/<memory_id>
+{"state": "invalidated", "reason": "2026-12-04 归档：被 2026-12-03 实测覆盖 — …"}   # revert: {"state": "valid"}
+```
+
+OpenAPI summary 「Curate memory unit」: invalidated memories are excluded from recall / consolidation /
+graph maintenance, their links + derived observations are pruned, they move to the archive and stay for
+audit (reversible). Only `world` / `experience` are curatable. No CLI subcommand exists (`hindsight memory`
+has no invalidate) — use a `/tmp` urllib helper, `GET` the fact before/after to confirm `state`.
+
+**2026-12-04 run (first flip in 42 runs):** the bank had gained the 2026-12-03 runtime document
+(`pm_mem_update_20261203`, 5 facts, 48→54 units) which explicitly superseded two 06-17 facts. Primary
+**68,777 / 5,073** (wording gate AFFIRMATIVE) → disambig **60,562 / 5,070** returned
+「**不是**「无内容性过期事实」」: ① z.ai GLM key + `api.z.ai` endpoint, ② `--idle-timeout 86400`
+startup snapshot. Both invalidated → **54→50 units** (world 28 / observation 17 / experience 5),
+links **1,306→1,150** (temporal 430 / semantic 696 / entity 24), 3 documents; recall verified clean;
+post-archive consolidation op completed +403 ms. Session counters `8228|3782|6728` (again +50 each).
+Lesson: once a run writes a runtime-verification doc, the NEXT run can legitimately archive what it
+overturned — an authoritative in-bank supersede record is the precondition, never creation age.
+
 ### "Advanced organization" scope check — mental models / directives
 When the task says "use Hindsight's optimization capability for advanced tidying", consolidation + the
 reflect audit is the whole job **unless the bank has curated layers**. Check both, with the API-URL prefix:

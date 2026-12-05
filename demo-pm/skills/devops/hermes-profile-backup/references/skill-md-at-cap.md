@@ -1,5 +1,23 @@
 # SKILL.md size cap — headroom is thin, keep it that way
 
+## Recovery at a glance (read this first, not the twelve occurrence notes below)
+
+The `skill_view` reflex has now fired on **twelve** consecutive daily runs (2026-11-10 →
+2026-12-04) off the line-10 "Load THIS skill FIRST" blockquote. Recurrence notes do not prevent
+it; **budget one wasted call and recover in one more**:
+
+| Situation | Do this | Never |
+|-----------|---------|-------|
+| You already called `skill_view` | `jq -r '.content' <dump-path> > /tmp/skill_backup.md` when you need to grep/page many sections (1 call) | `read_file` on the dump (`total_lines: 0`, one JSON line) |
+| You need only 1-2 sections | `python3 -c "import json;d=json.load(open('<dump>'));print(d['content'][12000:26000])"` — slice by **char** offsets, no `/tmp` artifact (1 call) | `execute_code` (refused in cron) |
+| You have not started yet | task-mandated `grep config.yaml` for `sk-` / non-empty `api_key` → auth guard → `scripts/preflight-backup-scan.py` (its header documents the whole workflow) — **no skill text needed** | opening with `skill_view` |
+
+Twelfth occurrence, 2026-12-04: dump = 110,025 chars; recovered with the char-offset slice
+(`d['content'][a:b]` in three `python3 -c` calls, no `/tmp` file) because only the workflow and
+the follow-up-commit rules were needed. The run itself was otherwise textbook — the dump cost
+context, not correctness. If you find yourself reading this paragraph at the *start* of a run,
+you have already paid; skip to the table.
+
 **Status 2026-10-28: exactly 100,866 chars by `wc -c`, i.e. ~866 OVER the 100,000 limit** (it
 grew ~320 B since the 10-23 measurement of 100,543 from intervening pointer prose). The only
 body edit this run was the routine same-length `latest:` bump (`2026-10-27` → `2026-10-28`) via
