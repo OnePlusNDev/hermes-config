@@ -320,3 +320,17 @@
 - **高级整理范围**：`mental-model list` / `directive list` 均 `No … found.` → consolidation + reflect + 软归档即全部；本轮首次启用 `memories/<id>` PATCH（state invalidate），此前「bank 只增不改」的约束由此按官方 curation 语义放宽为「可逆软归档」。
 - **平面文件复检**：`diff` body 对 `archive/MEMORY-20261029.snapshot.md`、`archive/USER-20261011.snapshot.md` **均静默** → 仅表头 `最后更新` 改为 2026-12-04，**未生成重复快照**；无 30 天到期文件可归档。
 - **会话留存**：`sqlite3 state.db` → **8,228 total / 3,782 >90 天 / 6,728 >30 天**（上轮 8,178 / 3,732 / 6,678，三项各 **+50**）；`sessions.auto_prune: false` + `retention_days: 90` → 依策略只记录、不裁剪。
+## 2026-12-05 — 记忆清理（30 天归档复检 + Hindsight 高级整理）
+
+- **执行环境**：`:9178` 首启 poll1 `000`（响应文件未生成）/ poll2 `200 {"status":"healthy","database":"connected"}`（~10–20 s，warm pg0）；两遍 reflect 均首次成功，无崩溃、无 504。
+- **预检**：`bank list`（:9178）→ `demo-pm-memory` **52 facts**，`demo-dev` 30；`:8888` 全局仅 `active`(0) / `demo-dev`(33) / `hermes`(0)，**不含 `demo-pm-memory`** → 无法 sibling bypass，必须启本地 daemon。
+- **巩固（归档前）**：op `cc296872-…` status `completed`（**+35 ms**），`deduplicated=false`；52 units（world 28 / observation 19 / experience 5）、links 1,150（temporal 430 / semantic 696 / entity 24）、documents 3；`operations_by_status` completed 132。
+- **两遍 reflect（budget=high）**：primary **71,236 / 5,994** → 「不健康，存在明确可归档的过期快照」；wording gate `AFFIRMATIVE`（71,236 ≥ baseline 50,000）→ 触发 disambig **71,401 / 5,015**，裁定「**基本成立**：AppID / 端口 / chat_id / OpenID / 规则类无内容性过期；但 06-17『终态』快照的 2 条陈述（`--idle-timeout 86400`、z.ai GLM key + `api.z.ai/api/paas/v4`）内容已被 2026-12-03 实测覆盖」。
+- **本轮无新增软归档（无对象可归档）**：这 2 条独立事实已于 2026-12-04 以 `PATCH /memories/<id>` `state=invalidated` 归档（`b195f147-…` / `4af2f83b-…`）；本轮 `memory list` 52 条**全部 `state=valid`**，无任何事实再断言 86400 为现网参数、或 z.ai GLM 为当前 key。残留表述仅存在于两处：① 06-17 源文档 chunk（`documents` 不支持 curate，不可 invalidate）；② 两条**保留用**的 experience 标注（`90c31289-…`「属历史启动快照，已被 12-03 覆盖」、`ba89e518-…`「实际 300，86400 仅为 env」）。→ 不重复 invalidate、不动 documents，避免破坏 06-17 文档中仍有效的大量事实。
+- **单位数变动**：50 → **52**（world 28 不变、observation 17→**19**、experience 5 不变），系巩固阶段由 12-03 权威文档派生的 2 条新观察（secret 10014 镜像、idle-timeout 澄清），非新增文档、非人工写入。
+- **保留项（两遍一致）**：AppID×5、端口 9177–9180（12-03 实测 :9178 与 `pm-01=9178` 一致印证）、群 chat_id `oc_2f222a40`、OpenID 映射、`FEISHU_ALLOW_BOTS=mentions` / `ALLOW_ALL_USERS` 无效、@all 优于定向 open_id、Issue 只看 assignees、Issue #9 七条标准、核心铁律 5 条、沟通规范、Gateway 命令、profile env/DATABASE_URL 机制约束。
+- **待复核 / 缺口（未改动）**：① `secret 10014 invalid` 仍未闭环 — 12-03 复验只覆盖端口与 LLM 路由，未验飞书收发，不能反推已修复；② `HINDSIGHT_API_LLM_API_KEY` 实际值库内无记录（路由已换、key 是否同步更换=空档）→ **建议补录**；③ Scheduler `99991672` 属条件性过渡规则，保留。
+- **冗余诊断（仅记录，未执行删除/合并）**：原始↔观察 1:1 双份镜像（端口 / chat_id / OpenID / 铁律）、「只发最终结果」≥3 条原始 + 2 条观察、Issue #9 拆 7 原子 + 1 汇总；约一半规则类记忆双份存储 → 建议合并而非按天龄归档。
+- **高级整理范围**：`mental-model list` / `directive list` 均 `No … found.` → consolidation + reflect + 软归档即全部「高级整理」，无额外层可重建。
+- **平面文件复检**：`diff` body 对 `archive/MEMORY-20261029.snapshot.md`、`archive/USER-20261011.snapshot.md` **均静默** → 仅表头 `最后更新` 改为 2026-12-05，**未生成重复快照**；无 30 天到期文件可归档。
+- **会话留存**：`sqlite3 state.db` → **8,278 total / 3,832 >90 天 / 6,778 >30 天**（上轮 8,228 / 3,782 / 6,728，三项各 **+50**）；`sessions.auto_prune: false` + `retention_days: 90` → 依策略只记录、不裁剪。

@@ -84,6 +84,13 @@ Evidence trail:
   Main commit `ef84bc3a8d85`, `demo-pm` blobs 410 → 223, then closing `0/0/0` after the
   follow-up. Takeaway: this recurs on the curator's time-based staleness schedule; once the
   excludes exist, the run is routine — just re-verify the twins, classify, and disclose.
+- **2026-12-05** — 3rd event, and a **small** one: `8 M / 0 A / 9 D`. `skills/github/github-auth/`
+  (3 files) + `skills/github/github-issues/` (6 files) were archived, `demo-pm` blobs 317 → 308,
+  repo total 336 → 327. No exclude patching (both dirs already excluded); `verify-curator-archive-churn.py
+  <preflight.log>` → exit 0 (9/9 twins, all bundled). **Refinement: this triage is not only for
+  "huge" A/D diffs.** The 9-file version looks like a plausible content deletion, which is exactly
+  when eyeballing it would go wrong — run the verifier on ANY `D` set under `skills/`, however
+  small, before concluding anything. Main commit `b1fdd55e762a`.
 
 ## General rule this codifies
 

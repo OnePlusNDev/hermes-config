@@ -508,6 +508,26 @@ post-archive consolidation op completed +403 ms. Session counters `8228|3782|672
 Lesson: once a run writes a runtime-verification doc, the NEXT run can legitimately archive what it
 overturned — an authoritative in-bank supersede record is the precondition, never creation age.
 
+**2026-12-05 — the run AFTER a real invalidation will KEEP reporting the same items. Expect it, do not re-flip.**
+Primary **71,236 / 5,994** (verdict 「不健康，存在明确可归档的过期快照」, gate AFFIRMATIVE) → disambig
+**71,401 / 5,015** returned 「基本成立 … 但 06-17『终态』快照的 2 条内容已被 12-03 实测覆盖」 — the *same*
+two items invalidated on 12-04. Verification that nothing is left to do: `hindsight -p <p> memory list <bank> -o json`
+→ 52 items, **all `state=valid`**, and no fact re-asserts `--idle-timeout 86400` as the live parameter or
+z.ai GLM as the live key. The surviving text lives only in two places, neither curatable:
+(a) the 06-17 source **document chunk** (`documents` has no curate/invalidate path — archiving the doc would
+destroy dozens of still-valid facts); (b) two deliberate experience annotations that must stay
+(`「属历史启动快照，已被 12-03 覆盖」` / `「实际 300，86400 仅为 env」`). Correct action: **no PATCH, no document
+change** — record 「无可归档对象（已被 12-04 归档，残留仅在文档原文）」 in the ARCHIVE row. Reasoning from a
+post-invalidation reflect alone would double-archive or, worse, delete the supersede record itself.
+
+Consolidation op `cc296872-…` `completed` at **+35 ms**, `deduplicated=false`, 52 units / 1,150 links /
+3 documents, counter 131→132. Bank drifted 50 → **52** purely from consolidation deriving 2 new
+observations from the 12-03 doc (observation 17→19, world 28 + experience 5 unchanged) — a units increase
+between runs is NOT by itself evidence of new writes. Sessions `8278|3832|6778` (+50 each again).
+`hindsight memory list -o json` returns `{"items": […], "limit", "offset", "total"}` — parse `items`;
+`d.get('data')` yields an empty list and looks like an empty bank.
+
+
 ### "Advanced organization" scope check — mental models / directives
 When the task says "use Hindsight's optimization capability for advanced tidying", consolidation + the
 reflect audit is the whole job **unless the bank has curated layers**. Check both, with the API-URL prefix:
