@@ -2,8 +2,8 @@
 
 ## Recovery at a glance (read this first, not the twelve occurrence notes below)
 
-The `skill_view` reflex has now fired on **thirteen** consecutive daily runs (2026-11-10 →
-2026-12-05) off the line-10 "Load THIS skill FIRST" blockquote. Recurrence notes do not prevent
+The `skill_view` reflex has now fired on **fourteen** consecutive daily runs (2026-11-10 →
+2026-12-06) off the line-10 "Load THIS skill FIRST" blockquote. Recurrence notes do not prevent
 it; **budget one wasted call and recover in one more**:
 
 | Situation | Do this | Never |
@@ -18,13 +18,17 @@ the follow-up-commit rules were needed. The run itself was otherwise textbook �
 context, not correctness. If you find yourself reading this paragraph at the *start* of a run,
 you have already paid; skip to the table.
 
-Thirteenth occurrence, 2026-12-05: dump = **110,075 chars**, truncated mid-way through
+Fourteenth occurrence, 2026-12-06: dump = **110,125 chars**, truncated mid-way through
 §Pre-Backup Security Check. Recovery cost 3 calls, no `/tmp` artifact, no unwrap: the truncation
 message names the on-disk path, so `ls <skill-dir>` (also shows `scripts/ templates/ references/`)
 → `wc -l SKILL.md` (1,295 lines) → `read_file(offset=1, limit=260)` for §Trigger through
 §Files-to-Exclude → `read_file(offset=1285, limit=12)` for §Reference Files. Heading greps are
 optional; those two slices cover the whole daily procedure. Run was otherwise textbook:
-main `b1fdd55e762a` first-try, 8 M / 0 A / 9 D.
+main `1301902b03cb` first-try, 7 M / 0 A / 0 D.
+
+The dump grows as prose accrues in `references/` (which `skill_view` inlines): 110,075 →
+110,125 in one day. Nothing to fix — it just confirms the on-disk two-slice route is the only
+viable one at this size; a `jq -r '.content'` unwrap is far past useful.
 
 **Status 2026-10-28: exactly 100,866 chars by `wc -c`, i.e. ~866 OVER the 100,000 limit** (it
 grew ~320 B since the 10-23 measurement of 100,543 from intervening pointer prose). The only

@@ -335,6 +335,34 @@ bullet/row `.txt` files → run the writer → bump SKILL.md `latest:` → push 
 `0/0/0`). Running it after the push would leave an uncommitted index edit behind, which the next
 morning surfaces as a phantom `A`/`M` pair in the preflight.
 
+## `count-diff-lines-per-file.py` takes the DIFF LOG FILE, not a SHA (2026-12-06)
+
+The two diff tools in `scripts/` have **different argument shapes** and it is easy to
+assume they match:
+
+```bash
+characterize-diff-vs-prev-head.py  <SHA | --commit=<full sha>>   # SHA in
+count-diff-lines-per-file.py       /tmp/char-YYYYMMDD.log        # LOG FILE in
+```
+
+Verified 2026-12-06: passing the SHA to the counter dies immediately with
+
+```
+FileNotFoundError: [Errno 2] No such file or directory: '9b44ae97c50c'
+```
+
+— it is `open(sys.argv[1])`, so the SHA is treated as a filename. The correct hand-off
+is the redirect target you already made for the ONCE rule above:
+
+```bash
+python3 <skill>/scripts/characterize-diff-vs-prev-head.py 9b44ae97c50c > /tmp/char-20261206.log
+python3 <skill>/scripts/count-diff-lines-per-file.py /tmp/char-20261206.log
+# demo-pm/cron/jobs.json: +10/-10 … TOTAL: 7 files, +63/-14
+```
+
+Rule of thumb: the counter is a **pass 2** over pass-1 output, never an independent
+probe — if you find yourself wanting to give it a SHA, you skipped the characterize step.
+
 ## A `(+1/-1)` hunk whose two lines look IDENTICAL — the edit is past the 300-char clip (2026-11-21)
 
 `characterize-diff-post-push.py` clips each diff line at 300 chars. The long single-line bullets in

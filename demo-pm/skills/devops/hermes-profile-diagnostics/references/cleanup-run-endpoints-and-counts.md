@@ -527,6 +527,24 @@ between runs is NOT by itself evidence of new writes. Sessions `8278|3832|6778` 
 `hindsight memory list -o json` returns `{"items": […], "limit", "offset", "total"}` — parse `items`;
 `d.get('data')` yields an empty list and looks like an empty bank.
 
+**2026-12-06 — third consecutive day of the same phantom target; prove it with a zero-hit content grep, not by re-reading the reflect.**
+Primary **131,048 / 6,712** (verdict 「存在需要归档的过期事实，1 条已确认 + 1 条高概率」, gate `AFFIRMATIVE` at
+131 K ≥ baseline) → disambig **221,966 / 8,466** again returned 「**不是「无内容性过期事实」**」 naming the same
+06-17 startup snapshot (`--idle-timeout 86400` + z.ai GLM key/base). Action taken: **none** — same as 12-05, and
+the cheapest decisive proof is a **keyword grep over the `memory list` JSON**, not another reflect: 52 items, all
+`state=valid`, and `z.ai` / `GLM` matched **0 facts** (the `86400` string survives only inside the two supersede
+experience annotations `90c31289-…` / `ba89e518-…`). Rule: when a pass names an item you believe is already
+invalidated, grep the *content marker* (value/endpoint string), never the fact id — 0 hits means there is no
+curatable object left; the surviving prose lives in the 06-17 document chunk, which has no curate path.
+
+Disambig added a scope caveat worth quoting: 12-03's re-verification covered **only the demo-pm profile**, so
+「all four profiles switched off z.ai」 is not provable from the bank — log it, never generalize it into the row.
+
+Run shape that day: healthy on **poll 1** (~20 s, warm pg0); consolidation op `7e9db265-…` `completed` at
+**+205 ms**, `deduplicated=false`, 52 units / 1,150 links / 3 documents, counter 132→133; both reflects first-try,
+no crash, no 504; sessions `8328|3882|6828` (**+50 each**, modal shape restored). Primary re-estimated redundancy
+at 「约 30%」 (same clusters: 「只发结果」×4, Issue #9 = 7 atoms + 1 summary, raw↔observation twins).
+
 
 ### "Advanced organization" scope check — mental models / directives
 When the task says "use Hindsight's optimization capability for advanced tidying", consolidation + the
