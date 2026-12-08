@@ -2,8 +2,8 @@
 
 ## Recovery at a glance (read this first, not the twelve occurrence notes below)
 
-The `skill_view` reflex has now fired on **fourteen** consecutive daily runs (2026-11-10 →
-2026-12-06) off the line-10 "Load THIS skill FIRST" blockquote. Recurrence notes do not prevent
+The `skill_view` reflex has now fired on **fifteen** consecutive daily runs (2026-11-10 →
+2026-12-07) off the line-10 "Load THIS skill FIRST" blockquote. Recurrence notes do not prevent
 it; **budget one wasted call and recover in one more**:
 
 | Situation | Do this | Never |
@@ -26,8 +26,25 @@ message names the on-disk path, so `ls <skill-dir>` (also shows `scripts/ templa
 optional; those two slices cover the whole daily procedure. Run was otherwise textbook:
 main `1301902b03cb` first-try, 7 M / 0 A / 0 D.
 
+Fifteenth occurrence, 2026-12-07: dump = **110,175 chars**. The reflex fired off line 10 again,
+but recovery cost three calls because the *locator* was fumbled first:
+`search_files(target='files', pattern='hermes-profile-backup')` over the profile's `skills/` dir
+returned **0** — it matches FILE names, and a skill is a DIRECTORY, so that call can never find
+it; a `hermes-profile-backup*` glob over all of `~/.hermes` returned only two unrelated
+`tester-01/.../references/` files. The one fast locator is a directory-name search:
+
+```bash
+find ~/.hermes -type d -name hermes-profile-backup   # instant, even on this lsp/node_modules tree
+```
+
+(fast because `-name` prunes nothing but the match is on dirs; the `-iname '*.md' -path …` file
+walk is the form that times out). Then the usual two on-disk slices (`read_file` offset 1 /
+limit 500, plus a tail slice for §Reference Files) cover the daily procedure. Run otherwise
+textbook: main `f66b7a4e4295` first-try, **10 M / 2 A / 0 D**; follow-up `464a8394dffe`;
+closing preflight `0/0/0`.
+
 The dump grows as prose accrues in `references/` (which `skill_view` inlines): 110,075 →
-110,125 in one day. Nothing to fix — it just confirms the on-disk two-slice route is the only
+110,125 → 110,175 in three days. Nothing to fix — it just confirms the on-disk two-slice route is the only
 viable one at this size; a `jq -r '.content'` unwrap is far past useful.
 
 **Status 2026-10-28: exactly 100,866 chars by `wc -c`, i.e. ~866 OVER the 100,000 limit** (it

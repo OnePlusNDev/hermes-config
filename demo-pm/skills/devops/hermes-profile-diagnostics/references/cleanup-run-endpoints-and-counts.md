@@ -545,6 +545,26 @@ Run shape that day: healthy on **poll 1** (~20 s, warm pg0); consolidation op `7
 no crash, no 504; sessions `8328|3882|6828` (**+50 each**, modal shape restored). Primary re-estimated redundancy
 at 「约 30%」 (same clusters: 「只发结果」×4, Issue #9 = 7 atoms + 1 summary, raw↔observation twins).
 
+**2026-12-07 — fourth consecutive phantom target, and the marker set grew by one legitimate hit.**
+Primary **66,259 / 4,749** (verdict 「整体健康，但确有 3 类问题」, gate `AFFIRMATIVE` and ≥ baseline) → disambig
+**85,940 / 5,020** named the same 06-17 子项 (`--idle-timeout 86400`, z.ai GLM key/base) while stating explicitly
+「失效原因**不是创建时间早**」. Action: none. Marker grep over the 52-item `memory list`:
+**`z.ai` = 0, `GLM` = 0, `api.z.ai` = 0, `86400` = 3**, where the three are (a) `aec4ca2e-…`,
+`fact_type=observation`, `chunk_id/document_id=null` — a consolidation-derived statement that the 06-17 record
+「is a historical startup snapshot, superseded by the 2026-12-03 re-verification」, i.e. it is the *correct*
+annotation and observations have no curate path; (b) `90c31289-…` / (c) `ba89e518-…`, the two deliberate
+`experience` annotations. So the expected hit count is **3, not 2** — a run that greps only for the two
+experience ids will wrongly conclude a new object appeared after consolidation derives a new observation
+(52 units stayed 52 here, but the observation layer can grow from consolidation alone). Log 「无可归档对象」,
+never PATCH.
+
+Run shape: consolidation op `a9cce46a-…` `completed` **+214 ms**, `deduplicated=false`, 52 units / 1,150 links /
+3 documents, counter 133→134; healthy on **poll 2** with poll 1 `000` and **no body file created at all**
+(`head: …: No such file or directory` — the refusal happens before curl writes, so absence of the file is not the
+stale-body trap); sessions `8377|3932|6878` (+49/+50/+50, first +49 on total in many runs — log the deviation,
+do not infer).
+
+
 
 ### "Advanced organization" scope check — mental models / directives
 When the task says "use Hindsight's optimization capability for advanced tidying", consolidation + the
