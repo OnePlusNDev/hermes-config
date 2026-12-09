@@ -564,6 +564,31 @@ Run shape: consolidation op `a9cce46a-…` `completed` **+214 ms**, `deduplicate
 stale-body trap); sessions `8377|3932|6878` (+49/+50/+50, first +49 on total in many runs — log the deviation,
 do not infer).
 
+**2026-12-08 — fifth consecutive phantom-target day; the primary now quantifies the creation-age false positive as a fraction.**
+Primary **116,193 / 6,597**, verdict 「过期事实（>30 天）存在，**约占样本 2/3**」 — the 11-18 「N 条」 numeric shape
+generalised to a *percentage*, still just creation age (bank spans 06-14 … 12-03), gate `AFFIRMATIVE` → disambig
+**79,158 / 4,248** returned 「**存在 2 项内容性失效事实，其余均不构成内容性过期**」, naming the same two 06-17
+sub-items and stating explicitly 「失效原因**不是创建时间早**」. Action: **none**. Marker grep over the 52-item
+`memory list -o json`: `z.ai` **0**, `GLM` **0**, `api.z.ai` **0**, `86400` **3** — exactly `aec4ca2e-…`
+(observation) + `90c31289-…` / `ba89e518-…` (experience), an **id-identical set to 12-07**. The expected marker
+set is now stable across three consecutive days; cross-check by id set, not by re-reading the reflect.
+
+Parser note: the item payload has **no usable `content` field** (printing `it.get('content')` yields empty strings
+for all 52). Count/print markers by scanning `json.dumps(item, ensure_ascii=False)` — that is what produced the
+0/0/0/3 numbers above — or inspect the raw JSON, never a single guessed key.
+
+Run shape: `:9178` offline at first probe with only `:9177` + global `:8888` listening, and the demo-pm pg0
+postgres (`-D …/hindsight-embed-demo-pm/data`) **already 5 days old**; launcher → **poll 1 = `200 healthy`
+(~20–30 s)**, no stale-body trap. Consolidation op `b1e673af-…` `completed` **+542 ms**, `deduplicated=false`,
+52 units / 1,150 links / 3 documents, counter **134→135**; both reflects first-try, no crash, no 504.
+Primary newly quantified redundancy as 「同一事实普遍存 **4–8 份等价副本**，可压缩 **40%–60%**」 (只发结果 ≥5、
+Issue #9 = 7 atoms + 1 seven-in-one observation、端口 3 处、OpenID/AppID/chat_id/Gateway = 文档原文+fact+observation
+三重) — merge-only, nothing executed. Sessions `8427|3982|6928` (**+50 each**, modal shape restored).
+
+Header-wording nit (cost an extra `patch` call): keep the MEMORY.md/USER.md header sentence **native Chinese** —
+a coined mixed-language phrase (「reflect 两轮re-named 的 …」) reads as broken and had to be rewritten immediately
+after. Draft the whole sentence first, then patch once.
+
 
 
 ### "Advanced organization" scope check — mental models / directives

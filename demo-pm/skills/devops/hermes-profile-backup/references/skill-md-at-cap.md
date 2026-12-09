@@ -2,8 +2,8 @@
 
 ## Recovery at a glance (read this first, not the twelve occurrence notes below)
 
-The `skill_view` reflex has now fired on **fifteen** consecutive daily runs (2026-11-10 →
-2026-12-07) off the line-10 "Load THIS skill FIRST" blockquote. Recurrence notes do not prevent
+The `skill_view` reflex has now fired on **sixteen** consecutive daily runs (2026-11-10 →
+2026-12-08) off the line-10 "Load THIS skill FIRST" blockquote. Recurrence notes do not prevent
 it; **budget one wasted call and recover in one more**:
 
 | Situation | Do this | Never |
@@ -43,8 +43,18 @@ limit 500, plus a tail slice for §Reference Files) cover the daily procedure. R
 textbook: main `f66b7a4e4295` first-try, **10 M / 2 A / 0 D**; follow-up `464a8394dffe`;
 closing preflight `0/0/0`.
 
+Sixteenth occurrence, 2026-12-08: dump = **110,225 chars** (truncated again). The 12-07 note
+("the one fast locator is a directory-name search") is too pessimistic. Verified this run:
+`search_files(target='files', pattern='SKILL.md', path='~/.hermes/profiles/<p>/skills')` maps
+EVERY skill in **one** call (11 SKILL.md paths returned) because the pattern matches the real
+FILE name. What returns 0 is passing the skill NAME as the pattern — a skill is a directory, so
+a filename glob can never match it. Locator rule: search for the FILENAME under the skills root,
+pick the entry containing the skill name, then page the on-disk SKILL.md (`read_file` offset 1 /
+limit 250). Recovery cost 2 calls. Run otherwise textbook: main `190c42bf8c19` first-try,
+**7 M / 0 A / 0 D**; follow-up `b509e47d6e08`; closing preflight `0/0/0`.
+
 The dump grows as prose accrues in `references/` (which `skill_view` inlines): 110,075 →
-110,125 → 110,175 in three days. Nothing to fix — it just confirms the on-disk two-slice route is the only
+110,125 → 110,175 → 110,225 in four days. Nothing to fix — it just confirms the on-disk two-slice route is the only
 viable one at this size; a `jq -r '.content'` unwrap is far past useful.
 
 **Status 2026-10-28: exactly 100,866 chars by `wc -c`, i.e. ~866 OVER the 100,000 limit** (it

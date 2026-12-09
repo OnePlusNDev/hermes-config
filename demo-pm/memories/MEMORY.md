@@ -1,6 +1,6 @@
 # MEMORY.md — demo-pm（项目牧羊人）
 
-> 最后更新: 2026-12-07 | 经 Hindsight v0.8.2 整理 | 30天归档已复检（正文与 2026-10-29 一致、无失效项，沿用 archive/MEMORY-20261029.snapshot.md；库内 2 条被 2026-12-03 实测覆盖的旧事实已软归档 invalidate，可回滚，详见 ARCHIVE.md）
+> 最后更新: 2026-12-08 | 经 Hindsight v0.8.2 整理 | 30天归档已复检（正文与 2026-10-29 一致、无失效项，沿用 archive/MEMORY-20261029.snapshot.md；reflect 两轮仍点名的 06-17 startup/GLM 两项已于 2026-12-04 软归档，标记 grep 复核 z.ai/GLM=0 命中，无可归档对象，详见 ARCHIVE.md）
 
 ---
 
