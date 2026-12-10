@@ -585,6 +585,27 @@ Primary newly quantified redundancy as 「同一事实普遍存 **4–8 份等�
 Issue #9 = 7 atoms + 1 seven-in-one observation、端口 3 处、OpenID/AppID/chat_id/Gateway = 文档原文+fact+observation
 三重) — merge-only, nothing executed. Sessions `8427|3982|6928` (**+50 each**, modal shape restored).
 
+**2026-12-09 — sixth consecutive phantom-target day; marker id-set identical for the third straight run.**
+Primary **113,883 / 4,321** (「需要清理，但没有失控」, 「2 组明确过期事实 + 3 组高重复 + 3 处矛盾」,
+gate `AFFIRMATIVE` and ≥ baseline) → disambig **71,372 / 4,387** returned 「存在内容性失效事实，但仅 2 条」
+and stated 「失效原因是被 2026-12-03 实测记录显式覆盖，**不是创建时间早**」, naming the same two 06-17
+sub-items (`--idle-timeout 86400`, z.ai GLM key + `api.z.ai` base). Action: **none**. Marker grep over the
+52-item `memory list -o json`: all `state=valid`, `z.ai` 0 / `GLM` 0 / `api.z.ai` 0 / `86400` **3** =
+`aec4ca2e-…` (observation) + `90c31289-…` / `ba89e518-…` (experience) — **an id-identical set to 12-07 and
+12-08**, third consecutive day. Cross-check by id set from now on; a third grep re-derivation adds nothing.
+
+Disambig added one honest-uncertainty note worth quoting: the 12-03 doc gives the LLM **route and base** but
+no key literal prefix, so 「旧 key 已作废」 is only inferred from the provider/base change — never state it as
+verified. Also re-confirmed the `sessions.auto_prune: true / 7` block at config.yaml ~line 123 is the
+*snapshots* section, not session retention.
+
+Run shape: only :9177 + global :8888 listening, demo-pm pg0 postgres (5433) alive; launcher → **poll 1 =
+`200 healthy` (~9 s)**, no stale-body trap; consolidation op `09573c59-…` `completed` **+264 ms**,
+`deduplicated=false`, 52 units / 1,150 links / 3 documents, counter **135→136**; both reflects first-try;
+sessions `8477|4032|6978` (**+50 each**, modal shape). Primary's redundancy report this run: 3 clusters
+(「只发结果」×4, Issue #9 7 atoms + 1 merged observation, ops-constant raw↔observation twins) plus
+「禁止请示/推诿」 triple coverage — merge-only, nothing executed.
+
 Header-wording nit (cost an extra `patch` call): keep the MEMORY.md/USER.md header sentence **native Chinese** —
 a coined mixed-language phrase (「reflect 两轮re-named 的 …」) reads as broken and had to be rewritten immediately
 after. Draft the whole sentence first, then patch once.

@@ -2,9 +2,12 @@
 
 ## Recovery at a glance (read this first, not the twelve occurrence notes below)
 
-The `skill_view` reflex has now fired on **sixteen** consecutive daily runs (2026-11-10 →
-2026-12-08) off the line-10 "Load THIS skill FIRST" blockquote. Recurrence notes do not prevent
-it; **budget one wasted call and recover in one more**:
+The `skill_view` reflex has now fired on **seventeen** consecutive daily runs (2026-11-10 →
+2026-12-09) off the line-10 authoritative-skill blockquote. Recurrence notes do not prevent
+it; **budget one wasted call and recover in one more**. 2026-12-09: the line-10 blockquote was
+compacted from ~390 to ~185 chars (dropping the literal "Load THIS skill FIRST" phrase) purely
+to buy headroom at the cap — watch whether the reflex count stops climbing; if it does, the
+phrase itself was the trigger and this note should say so.
 
 | Situation | Do this | Never |
 |-----------|---------|-------|
@@ -54,7 +57,7 @@ limit 250). Recovery cost 2 calls. Run otherwise textbook: main `190c42bf8c19` f
 **7 M / 0 A / 0 D**; follow-up `b509e47d6e08`; closing preflight `0/0/0`.
 
 The dump grows as prose accrues in `references/` (which `skill_view` inlines): 110,075 →
-110,125 → 110,175 → 110,225 in four days. Nothing to fix — it just confirms the on-disk two-slice route is the only
+110,125 → 110,175 → 110,225 → 110,275 in five days. Nothing to fix — it just confirms the on-disk two-slice route is the only
 viable one at this size; a `jq -r '.content'` unwrap is far past useful.
 
 **Status 2026-10-28: exactly 100,866 chars by `wc -c`, i.e. ~866 OVER the 100,000 limit** (it

@@ -7,7 +7,7 @@ description: Back up a Hermes profile configuration to a Git repository or GitHu
 
 Back up a Hermes agent profile's configuration files to a GitHub repository. Three methods are available depending on your network and tooling constraints.
 
-> ⚠️ **Load THIS skill FIRST for the `demo-pm` `hermes-config` backup cron job — it is authoritative.** The bundled `hermes-agent` skill's `references/hermes-profile-*-backup.md` (generic REST/rsync for a differently-named repo) is a DECOY here. Correct path: Method B standalone-subtree + the `scripts/` preflight/backup/post-push-verify trio + the daily run-note follow-up commit.
+> ⚠️ **Method B standalone-subtree is authoritative for this cron job.** The bundled `hermes-agent` `references/hermes-profile-*-backup.md` is a DECOY. Entry point: `scripts/run-backup-with-guard.sh`.
 
 ## Trigger Conditions
 
@@ -52,7 +52,7 @@ candidates). Verified 2026-08-27: caught 3 exclude gaps pre-upload — `tmp_tria
 dir, `gh_health_*.sh`, `healthcheck_*.py` (temp/root diagnostics that source
 `.env`).
 
-Post-push probe: `scripts/post-push-verify.py`; pre-push M-set diff: `scripts/characterize-diff-vs-prev-head.py` — **run it ONCE, redirect to a file, then slice** (`references/run-note-diff-characterization.md`).
+Post-push probe: `scripts/post-push-verify.py`; pre-push M-set diff: `scripts/characterize-diff-vs-prev-head.py` — **run it ONCE, redirect to a file, then slice** (`references/run-note-diff-characterization.md`). Guarded runner (unset `GITHUB_TOKEN` + owner switch + `permissions.push` gate + script, one shell call): `scripts/run-backup-with-guard.sh`.
 Flaky-network retry rules + verify-probe gotchas (`--jq .content`, chars vs bytes):
 `references/network-flakiness-and-verify-tooling.md`.
 
