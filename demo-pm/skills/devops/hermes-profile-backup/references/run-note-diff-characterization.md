@@ -273,6 +273,32 @@ Decision rule: mtime **after** the previous run's *follow-up* commit ⇒ carry-o
 run's `0/0/0` legitimately did not hold). mtime *between* main and follow-up ⇒ look closer.
 mtime today and well before this run's own push ⇒ fresh same-day work, say so.
 
+### Distinguish it from the cheap case: a plain `EOF` usually deserves ONE re-run (2026-12-10)
+
+Not every mid-run death needs the mtime fallback. Two different failure shapes, two different
+responses:
+
+| Symptom | Response |
+|---|---|
+| `TLS handshake timeout` / repeated transport errors on the SAME blob (2026-10-22) | transport is down for the probe — fall back to mtime + commit timestamps above |
+| a single `RuntimeError: ... failed: Get "https://api.github.com/...": EOF` after some files printed | **one plain re-run of the probe** (no argument change), then use that log |
+
+2026-12-10: the probe printed `jobs.json`, `MEMORY.md`, `USER.md` then died with
+`gh api .../git/blobs/4919bce421c1 failed: Get "...": EOF` — `exit=1`, 82 lines of log. A plain
+re-run exited 0 and characterized all 8 `M` files. This does **not** violate the run-ONCE rule
+above: that rule forbids re-running to dodge `head`/`tail` truncation of an already-complete
+output, not recovering from a crash. It costs one extra pass, touches no push state, and spends
+none of the push script's plain-re-run budget.
+
+Two guards when you take this route:
+- **A crashed log silently yields a wrong TOTAL.** `count-diff-lines-per-file.py` on the partial
+  log printed `TOTAL: 4 files, +12/-12` for a run whose preflight said `Modified: 8` — the
+  counter cannot tell a truncated log from a short one. Always cross-check `TOTAL: N files`
+  against the preflight `Modified: N` before quoting counts in the note.
+- Judge usability from the last line, not the exit code alone: a log ending in `=== done ===`
+  (with `exit=0`) is usable; one ending in a `Traceback` is partial — discard its numbers even
+  if the earlier per-file blocks look correct.
+
 2026-10-22 numbers: previous main `8d647b38` 12:03:24Z, follow-up `8a2cb72b78dd` 12:05:28Z
 (= 20:05:28 CST). `network-flakiness-and-verify-tooling.md` mtime 20:05:56 — **28 s** after
 the follow-up push ⇒ carry-over lag; same verdict for the two 21:05 diagnostics docs; the

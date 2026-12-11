@@ -606,6 +606,18 @@ sessions `8477|4032|6978` (**+50 each**, modal shape). Primary's redundancy repo
 (「只发结果」×4, Issue #9 7 atoms + 1 merged observation, ops-constant raw↔observation twins) plus
 「禁止请示/推诿」 triple coverage — merge-only, nothing executed.
 
+**2026-12-10 — seventh consecutive phantom-target day; marker id-set identical for the fourth straight run.**
+Primary **71,014 / 4,501** (creation-age verdict 「过期事实（>30 天）是，约 20+ 条」, bank spans 06-14…12-03,
+gate `AFFIRMATIVE`) → disambig **268,970 / 10,461** returned 「存在内容性过期事实，但只有 **1 条半**」, naming
+the same two 06-17 sub-items but now **splitting the GLM item**: base/provider invalidated by 12-03, while
+the **key 值 itself is an unverified blank** (the 12-03 doc carries no key prefix) → 「状态不明、待现网复核」,
+not "expired". Quote that split; do not collapse it into "the GLM fact is stale". Action: **none** — marker
+grep over the 52-item `memory list -o json`: all `state=valid`, `z.ai` / `GLM` / `api.z.ai` = **0**,
+`86400` = **3** with the same three ids (`aec4ca2e-…` observation + `90c31289-…` / `ba89e518-…` experience).
+Run shape: poll 1 `000` with stale body, **poll 2 healthy** (~15–20 s, warm pg0); consolidation
+`6c59ba57-…` `completed` **+1,019.6 ms**, `deduplicated=false`, 52 / 1,150 / 3 unchanged, counter
+**136→137**; both reflects first-try, no crash, no 504; sessions `8527|4082|7028` (**+50 each**).
+
 Header-wording nit (cost an extra `patch` call): keep the MEMORY.md/USER.md header sentence **native Chinese** —
 a coined mixed-language phrase (「reflect 两轮re-named 的 …」) reads as broken and had to be rewritten immediately
 after. Draft the whole sentence first, then patch once.
