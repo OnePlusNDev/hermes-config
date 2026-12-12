@@ -52,3 +52,31 @@ pattern back to `[A-Za-z0-9]{20,}`, that is a regression, not a cleanup.
 ## Why this is a manual gate
 GitHub push protection does NOT reliably catch a plaintext key in `config.yaml`, and the
 backup uploads `config.yaml` verbatim — so this scan is the real gate for the mandated check.
+
+## Second, DIFFERENT scan: "upload candidates" (per-commit token scan)
+
+The two scans are not interchangeable. The five greps above are the **task-mandated
+config.yaml** check (always run, always quotable). The upload-candidate scan is over the
+files a commit will push, and it is what produces the run note's
+`Token scan on upload candidates: CLEAN` line.
+
+**Pitfall (verified 2026-12-11): `scripts/preflight-backup-scan.py` prints NO token-scan
+section when the diff is empty** — it returns early with `NO CHANGES - nothing to do`. That is
+exactly the state right after a successful main commit, i.e. when you draft the run note. So
+running it there gives you nothing to quote, and hand-writing a throwaway scanner in `/tmp`
+each run is the alternative trap (the 2026-11-19 `-u` / `$$` / sibling-overwrite hazards).
+
+Use the bundled probe instead — same three patterns, same placeholder filtering, so its CLEAN
+means the same thing as preflight's CLEAN:
+
+```bash
+python3 scripts/scan-token-patterns.py \
+  cron/jobs.json memories/MEMORY.md memories/USER.md memories/archive/ARCHIVE.md \
+  <every other path in the commit's M/A set>
+# -> "<path>: ghp=0 hex=0 b64=0" per file, then "VERDICT: CLEAN"
+```
+
+Order that works: run the backup -> `post-push-verify.py` -> scan-token-patterns.py over the
+commit's `M`/`A` set -> draft the note quoting both. If the set is non-empty (follow-up
+commit), plain `preflight-backup-scan.py` is enough and prints the section itself.
+

@@ -1,6 +1,6 @@
 # MEMORY.md — demo-pm（项目牧羊人）
 
-> 最后更新: 2026-12-10 | 经 Hindsight v0.8.2 整理 | 30天归档已复检（正文与 2026-10-29 快照一致、无失效项，沿用 archive/MEMORY-20261029.snapshot.md；两轮 reflect 再次点名 06-17 启动快照与 GLM 配置两项，经关键字复核 z.ai/GLM/api.z.ai=0、86400=3（1 条观察 + 2 条经验标注）、52 条全部 state=valid，标记集与 12-07 至 12-09 完全一致，无可归档对象，详见 ARCHIVE.md）
+> 最后更新: 2026-12-11 | 经 Hindsight v0.8.2 整理 | 30天归档已复检（正文与 2026-10-29 快照一致、无失效项，沿用 archive/MEMORY-20261029.snapshot.md；两轮 reflect 再次点名 06-17 启动快照与 GLM 配置两项，经关键字复核 z.ai/GLM/api.z.ai=0、86400=3（1 条观察 + 2 条经验标注）、52 条全部 state=valid，标记集与 12-07 至 12-10 完全一致，无可归档对象，详见 ARCHIVE.md）
 
 ---
 

@@ -27,6 +27,14 @@
 # printed SCRIPT_EXIT -- never from `2>&1 | tail` output (piping reorders a
 # stderr FATAL ahead of all stdout Steps, making a clean run look like a crash).
 #
+# What the guard does NOT protect against (verified 2026-12-11): a Step-7
+# `FATAL ref update: gh: Update is not a fast forward (HTTP 422)`. That is a
+# sibling profile landing a commit during the ~1 min blob phase, not an identity
+# problem -- the guard line will still read login=owner push=true. Response is
+# the documented ONE plain re-run of this same command (blob SHAs are
+# content-addressed, so attempt 2 re-uploads nothing and re-parents the commit);
+# do not reboot the auth guard, do not rebase, do not treat it as partial failure.
+#
 # Two numbers that look like drift but are not:
 #   * Blob count after the FOLLOW-UP commit is local_count + 1 (the run note
 #     itself ships in that commit). A post-push-verify reading 315 right after a

@@ -618,6 +618,19 @@ Run shape: poll 1 `000` with stale body, **poll 2 healthy** (~15–20 s, warm pg
 `6c59ba57-…` `completed` **+1,019.6 ms**, `deduplicated=false`, 52 / 1,150 / 3 unchanged, counter
 **136→137**; both reflects first-try, no crash, no 504; sessions `8527|4082|7028` (**+50 each**).
 
+**2026-12-11 — eighth consecutive phantom-target day; marker id-set identical for the fifth straight run.**
+Primary **70,816 / 5,830** (「不健康，三类问题同时存在」, 06-14…06-17 全部按 169~172 天计龄, plus 「2 处被取代 +
+约 8 组重复 + 2 处矛盾」, gate `AFFIRMATIVE` and ≥ baseline) → disambig **115,849 / 5,264** returned
+「无内容性过期事实」 and — new wording worth quoting — explained the two 06-17 values are **「并非独立的记忆条目，
+而是嵌在 06-17 终态记录原文里」**, already annotated by the 12-03 record as 「该启动快照已被覆盖，不得作为当前
+运行态依据」 → 「过期性已在记忆层消化」. Action: **none**. Marker grep: 52 items all `state=valid`,
+`z.ai` / `GLM` / `api.z.ai` = **0**, `86400` = **3** = `aec4ca2e-…` (observation) + `90c31289-…` /
+`ba89e518-…` (experience) — id-identical to 12-07…12-10.
+Run shape: only global `:8888` listening at first probe; launcher → poll 1 `000` **with the stale healthy body**
+(trap), poll 2 `200 healthy` (~20 s); consolidation `2854db14-…` `completed` **+503 ms**, `deduplicated=false`,
+52 / 1,150 / 3 unchanged, counter **137→138**; both reflects first-try, no crash, no 504;
+sessions `8577|4132|7078` (**+50 each**, modal shape).
+
 Header-wording nit (cost an extra `patch` call): keep the MEMORY.md/USER.md header sentence **native Chinese** —
 a coined mixed-language phrase (「reflect 两轮re-named 的 …」) reads as broken and had to be rewritten immediately
 after. Draft the whole sentence first, then patch once.
