@@ -389,6 +389,15 @@ python3 <skill>/scripts/count-diff-lines-per-file.py /tmp/char-20261206.log
 Rule of thumb: the counter is a **pass 2** over pass-1 output, never an independent
 probe — if you find yourself wanting to give it a SHA, you skipped the characterize step.
 
+**TOTAL counts only files WITH hunks — never `Modified + New` (verified 2026-12-12).** A new `A`
+file has no prev blob, so the characterize log prints `(new file - no prev blob)` and the counter
+skips it. On a `8 M / 1 A` day the counter therefore ends `TOTAL: 8 files, +74/-12` while the
+preflight listed 9 paths. That is correct arithmetic, not a dropped file: the identity to check is
+`TOTAL files == preflight Modified`, and `preflight Modified + New == paths listed`. Getting this
+wrong in the other direction is the dangerous one — an 8-file TOTAL against `Modified: 8` looks
+fine even when a 9th `M` hunk was truncated away, which is why the guard above pins the comparison
+to `Modified` (the crash-truncation case) and this line pins the `A` explanation separately.
+
 ## A `(+1/-1)` hunk whose two lines look IDENTICAL — the edit is past the 300-char clip (2026-11-21)
 
 `characterize-diff-post-push.py` clips each diff line at 300 chars. The long single-line bullets in
