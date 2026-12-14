@@ -57,7 +57,7 @@ EXCLUDE_NAMES = {
     "triage_check.py", "cron_triage.py", "triage_issues.py",
     "triage_v5.py", "triage_fetch.py", "query_issues.py",
     "triage_verify.py",
-    "get_token.sh",
+    "get_token.sh", "ghwrap.sh",
     "gateway.lock", "gateway.pid", "gateway_state.json",
     ".usage.json", ".usage.json.lock",
     ".bundled_manifest", ".curator_state", ".curator_suppressed",

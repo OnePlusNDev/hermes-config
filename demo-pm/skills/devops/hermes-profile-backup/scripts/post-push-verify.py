@@ -47,7 +47,7 @@ SENSITIVE = [".env", "auth.json", "auth.lock", "state.db", "state.db-shm",
              "/.local/", "response_store.db", ".hermes_history"]
 # Runtime / temp / diagnostic artifacts that must never be backed up.
 TEMP_PAT = [".tmp_", "tmp_triage/", "pm_health", "gh_health", "healthcheck_",
-            "get_token", "__pycache__"]
+            "get_token", "ghwrap", "__pycache__"]
 
 failures = []
 

@@ -67,6 +67,7 @@
 **/query_issues.py
 **/triage_verify.py
 **/get_token.sh
+**/ghwrap.sh
 **/pm_triage_*.py
 **/tmp_*.py
 **/pm_health*

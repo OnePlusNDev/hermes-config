@@ -35,6 +35,18 @@
 # content-addressed, so attempt 2 re-uploads nothing and re-parents the commit);
 # do not reboot the auth guard, do not rebase, do not treat it as partial failure.
 #
+# Complementary predicate (verified 2026-12-13) -- compare the PREFLIGHT head with
+# Step 2's head:
+#   * DIFFERENT -> the sibling landed BEFORE the blob phase, so Step 2 re-parents
+#     onto it and Step 7 has nothing to collide with. Expect a first-try ref PATCH
+#     and spend 0 of the re-run budget (12-13: 9d7585ef61f9 -> da79ec346f55, landed
+#     first-try after two consecutive 422 days). Characterizing the M set against
+#     the preflight head stays valid -- it is content-identical across both bases.
+#   * EQUAL -> the mid-blob collision is still live; keep the one re-run armed.
+#   * DIFFERENT and Step 3's M/A/D set ALSO changed -> NOT the benign race: suspect
+#     an EXCLUDE-set gap or a sibling writing under demo-pm/. Stop and investigate;
+#     never push a superset you cannot explain.
+#
 # Two numbers that look like drift but are not:
 #   * Blob count after the FOLLOW-UP commit is local_count + 1 (the run note
 #     itself ships in that commit). A post-push-verify reading 315 right after a

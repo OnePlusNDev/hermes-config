@@ -77,6 +77,7 @@ rsync -a --delete \
   --exclude 'query_issues.py' \
   --exclude 'triage_verify.py' \
   --exclude 'get_token.sh' \
+  --exclude 'ghwrap.sh' \
   --exclude 'pm_triage_*.py' \
   --exclude '.tmp_*' \
   --exclude 'tmp_*.py' \

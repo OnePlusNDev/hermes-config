@@ -631,6 +631,20 @@ Run shape: only global `:8888` listening at first probe; launcher → poll 1 `00
 52 / 1,150 / 3 unchanged, counter **137→138**; both reflects first-try, no crash, no 504;
 sessions `8577|4132|7078` (**+50 each**, modal shape).
 
+**2026-12-13 — ninth phantom-target day; the id digest confirmed byte-identical content, so one grep is enough.**
+Primary **47,830 / 5,832** — the second run below the 50 K baseline (first was 11-19), verdict creation-age
+「过期事实存在，约 30+ 条，跨度 169–172 天」, both gates fired → disambig **115,494 / 7,082** returned
+「无内容性过期事实」 and re-cast the z.ai half as 「**静默换供应商、需现网复核**」 (12-03 只点名 idle-timeout 快照，
+未声明 key/endpoint 更换) — same standing verdict as 12-10's split. **The digest `acca75296155` matched 12-12
+exactly**, so no re-litigation was needed; markers `z.ai`/`GLM`/`api.z.ai` = 0, `86400` = 3
+(`aec4ca2e-…` observation + `90c31289-…` / `ba89e518-…` experience), `10014` = 2
+(`d054aade-…` observation + `b95a9644-…` world). Action: none, no PATCH.
+Run shape: only global `:8888` (banks `demo-dev`/`active`/`hermes`) at first probe; launcher → poll1/poll2
+`000` **with the previous run's healthy bodies** (stale-body trap), poll3 file not created at all,
+**poll4 `200 healthy` (~40 s, warm pg0)**; consolidation `5330ccfb-…` `completed` **+225 ms**,
+`deduplicated=false`, 52 / 1,150 / 3 unchanged, counter **139→140**; both reflects first-try, no crash, no 504;
+flat files diff-silent → header-only bump; sessions `8677|4232|7178` (**+50 each**).
+
 Header-wording nit (cost an extra `patch` call): keep the MEMORY.md/USER.md header sentence **native Chinese** —
 a coined mixed-language phrase (「reflect 两轮re-named 的 …」) reads as broken and had to be rewritten immediately
 after. Draft the whole sentence first, then patch once.
