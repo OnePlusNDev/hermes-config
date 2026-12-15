@@ -141,6 +141,7 @@ Verify in the log after restart: `Embeddings: forcing CPU mode` and `Reranker: f
 
 ## Pitfalls
 
+- **tiktoken `cl100k_base` SSL download can kill a fresh start at stage 1 (verified 2026-12-14, demo-pm).** Even with the hermes-agent venv's `hindsight-embed`, the 9178 child died with `requests.exceptions.SSLError … openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken` while the `hindsight-embed -p demo-pm daemon start` wrapper stayed hung (no listener, no log line after the LLM-client init). The tokenizer cache lives at `$TMPDIR/data-gym-cache/9b5ad71b2ce5302211f9c61530b329a4922fc6a4` (1,688,112 B); if a sibling daemon (e.g. `:9177`) is starting around the same time it downloads/repopulates that cache. Recovery: `process(action='kill')` the stuck wrapper, confirm the cache file exists, relaunch the launcher → healthy on poll 3 (~20 s, warm pg0). Don't wait out the wrapper's 180 s watchdog when the child process is already gone (`ps -Ao pid,etime,command | grep 'port 9178'` empty).
 - **Daemon startup can take 30-60s depending on model loading**; use `terminal(background=true)` + poll
 - After the daemon starts with `HF_HUB_OFFLINE=1`, it runs normally until stopped or idle-timeout
 - The `hindsight-embed daemon stop` command may report "not running" even when the daemon is active — check with `ps aux | grep hindsight-api` for confidence

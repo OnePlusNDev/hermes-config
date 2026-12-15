@@ -134,3 +134,44 @@ Rules:
   repeated `gh` failure means a real outage. `curl` remains the wrong probe.
 - Same remedy as §1 and the Step-5 hang: ONE plain re-run. Probing is cheap; a
   speculative "recovery" commit is not.
+
+## 7. All-HTTPS egress outage: `GUARD: login=` EMPTY is transport, NOT a keyring flip (2026-12-14)
+
+The guarded runner exited 9 with:
+
+```
+GUARD: login= push= script=gh-api-standalone-subtree-backup.py
+FATAL: active account is , expected OnePlusNDev (keyring re-flip? re-run)
+```
+
+An **empty** login means `gh api user` itself never answered. A keyring flip shows a
+wrong-but-NON-EMPTY login (`OnePlusNTester`). Do NOT run `gh auth switch` / `gh auth login`
+on the empty-login line.
+
+`gh auth status` compounds the confusion: during the outage it printed
+`X Failed to log in to github.com account ... (keyring) — The token in keyring is invalid`
+for EVERY stored account. The tokens were fine. Never re-auth/logout on that message while
+HTTPS is down — probe the transport first.
+
+Triage (all observed this run):
+- `curl -sS -o /dev/null -w '%{http_code} err=%{errormsg}\n' --max-time 20 https://api.github.com/rate_limit`
+  -> `000 err=LibreSSL SSL_connect: SSL_ERROR_SYSCALL`. Same on github.com AND example.com
+  (so it is egress, not GitHub). Python `urllib` -> `SSLEOFError`.
+- `socket.create_connection(("api.github.com", 443))` SUCCEEDS with laddr `198.18.0.1`
+  (TUN fake-IP range) -> TCP accepted by the local TUN client (Clash Verge / verge-mihomo was
+  running); the tunnel is flapping, not DNS. Neither `-4`, `env -u SSL_CERT_FILE` (value was
+  the normal `/private/etc/ssl/cert.pem`), nor `-x http://127.0.0.1:10808` helped
+  (`invalid version in initial SOCKS5 response` — not an HTTP/SOCKS proxy).
+- Recovery probe (bounded, ~90 s):
+  `for i in 1 2 3 4 5 6; do code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://api.github.com/rate_limit); echo try$i=$code; [ "$code" = 200 ] && break; sleep 15; done`
+  -> 200 on try 6. Immediately re-ran the guard -> clean first-try commit.
+- Cost: **0 API mutations, 0 of the 1-re-run budget spent** (that budget is for the ref-PATCH
+  422 race only; a transport outage before any API write is not an abort).
+
+While the link flaps, retry in a loop rather than once: `characterize-diff-vs-prev-head.py`
+died twice on `gh api .../git/blobs/<sha>` EOFs and succeeded on attempt 3 with
+`for i in 1 2 3; do python3 -u ... > log 2>&1 && break; sleep 5; done`.
+
+Exit-code trap: `python3 preflight-backup-scan.py 2>&1 | tail -30` returns **tail's** exit
+code (0) even when the probe died on `GH API error: ... EOF`. Judge by the output containing
+a `Modified: ...` line, never by `$?` of a piped call.

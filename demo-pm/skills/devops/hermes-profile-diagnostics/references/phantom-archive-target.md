@@ -1,6 +1,6 @@
 # Phantom archive target: why every cleanup run ends with "0 archived"
 
-Status as of **2026-12-12**: 8 consecutive daily cleanup runs on `demo-pm-memory` ended with
+Status as of **2026-12-14**: 10 consecutive daily cleanup runs on `demo-pm-memory` ended with
 **0 archived units**, even though the primary reflect pass names the same two items every time.
 
 ## Symptom
@@ -91,5 +91,7 @@ it is a structural extraction-granularity issue, not a missing checklist item.
 | Date | Consolidation | Primary tokens | Disambig tokens | Archived | Digest |
 |---|---|---|---|---|---|
 | 2026-12-12 | op `0b9bfe8e…` +484 ms, dedup=false | 123,002 / 7,887 | 274,434 / 10,798 | 0 | `acca75296155` |
+| 2026-12-13 | op `5330ccfb…` +225 ms, dedup=false | 47,830 / 5,832 | 115,494 / 7,082 | 0 | `acca75296155` |
+| 2026-12-14 | op `81bf1d3c…` +19.7 ms, dedup=false | 78,975 / 6,370 | 119,007 / 7,121 | 0 | `acca75296155` |
 
 (Add one row per run; the digest column is what makes "nothing changed" provable at a glance.)
