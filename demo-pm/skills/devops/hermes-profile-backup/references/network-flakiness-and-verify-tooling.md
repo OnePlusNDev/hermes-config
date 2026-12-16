@@ -175,3 +175,46 @@ died twice on `gh api .../git/blobs/<sha>` EOFs and succeeded on attempt 3 with
 Exit-code trap: `python3 preflight-backup-scan.py 2>&1 | tail -30` returns **tail's** exit
 code (0) even when the probe died on `GH API error: ... EOF`. Judge by the output containing
 a `Modified: ...` line, never by `$?` of a piped call.
+
+## 8. Characterize probe dies on its LAST file -> count script reports `+0/-0` for it (2026-12-15)
+
+`characterize-diff-vs-prev-head.py <pre_push_sha>` fetched 6 of 7 blobs, then crashed on the
+last one (`subprocess.TimeoutExpired: gh api .../git/blobs/<sha>` after 120 s). Runs 2 and 3
+died earlier, on the `git/trees/<sha>?recursive=1` GET (`EOF`) — so the retry loop from §7
+is not always enough on a flapping link.
+
+**Trap:** `count-diff-lines-per-file.py /tmp/chardiff_<date>.log` still exits 0 on that
+truncated log and prints a row for the uncharacterized file as **`+0/-0`** (its section has no
+hunks). Blindly pasting that TOTAL under-counts the diff AND would state "no change" for a
+file that really changed (`hindsight-daemon-recovery/SKILL.md` was +1/-0 that day).
+Always check the log's tail for a `Traceback` before quoting counts; the log's own header
+(`MODIFIED N`) is the number of files that must each have a `--- prev / +++ local` pair.
+
+**Per-file fallback (cheap, no auth needed, works when the tree endpoint is what's failing):**
+fetch just that blob via the contents API with a retry loop and diff locally:
+
+```bash
+for i in 1 2 3 4 5; do
+  gh api "repos/$OWNER/$REPO/contents/demo-pm/<path>?ref=<PRE_PUSH_SHA>" --jq .content > /tmp/b64.txt \
+    && [ -s /tmp/b64.txt ] && break
+  sleep 8
+done
+base64 -d < /tmp/b64.txt > /tmp/prev.md
+diff -u /tmp/prev.md ~/.hermes/profiles/demo-pm/<path> | head -80
+diff -u /tmp/prev.md ~/.hermes/profiles/demo-pm/<path> | grep -c '^+[^+]'   # +A
+diff -u /tmp/prev.md ~/.hermes/profiles/demo-pm/<path> | grep -c '^-[^-]'   # -D
+```
+
+Gotcha: the retry guard must test the output **non-empty** (`[ -s /tmp/b64.txt ]`), not just
+the exit code — a failing `gh api` piped into `base64 -d` produced an empty `/tmp/prev.md`
+that then diffed as "everything added" (`@@ -0,0 +1,152 @@`). An empty prev file means the
+fetch failed, not that the remote file was empty.
+
+## 9. `cron/jobs.json` can re-dirty BETWEEN attempt 1 and the 422 re-run (2026-12-15)
+
+The notes cover jobs.json re-dirtying between the main commit and the follow-up. On a 422 day
+it also re-dirties between **attempt 1 and the budgeted re-run**: that run's `jobs.json` blob
+changed `3f8da872ecba` -> `88a0f8de5123` while the other 6 blob SHAs were byte-identical, and
+the diff shape stayed `7 M / 0 A / 0 D`. So a differing blob SHA on the re-run is expected
+churn for `cron/jobs.json`, not a sign that something else moved — quote the attempt-1 blob
+SHA and the attempt-2 blob SHA in the run note so the next reader sees it was churn.
